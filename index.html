@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janiish R // PHANTOM-JAMME — GitHub-Connected Engineering Portfolio</title>
+  <meta name="description" content="Live GitHub-connected portfolio & engineering timeline of Janiish R (PHANTOM-JAMME) — Full-Stack SaaS, Security & Systems (Go/Rust), 3D/AR Developer, B.E. CSBS student, and GATE CSE aspirant." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#05060A',
+            surface: '#0B0D14',
+            cyanAura: '#00F0FF',
+            amberAura: '#FF8A00',
+            violetAura: '#A78BFA',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       SOUL AURA DESIGN TOKENS & DYNAMIC MODES
+       ============================================================ */
+    :root {
+      --bg-obsidian: #05060A;
+      --aura-1: #00F0FF;        /* Electric Cyan */
+      --aura-2: #FF8A00;        /* Spiced Amber */
+      --aura-3: #A78BFA;        /* Silver-Violet */
+      --aura-1-rgb: 0, 240, 255;
+      --aura-2-rgb: 255, 138, 0;
+      --aura-3-rgb: 167, 139, 250;
+      --glass-bg: rgba(12, 14, 22, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    [data-aura="cyan"] {
+      --aura-1: #00F0FF;
+      --aura-2: #38BDF8;
+      --aura-3: #818CF8;
+      --aura-1-rgb: 0, 240, 255;
+      --aura-2-rgb: 56, 189, 248;
+      --aura-3-rgb: 129, 140, 248;
+    }
+
+    [data-aura="forge"] {
+      --aura-1: #FF8A00;
+      --aura-2: #A78BFA;
+      --aura-3: #F43F5E;
+      --aura-1-rgb: 255, 138, 0;
+      --aura-2-rgb: 167, 139, 250;
+      --aura-3-rgb: 244, 63, 94;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px, 128px 128px, 128px 128px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 50%, transparent 100%);
+    }
+
+    #aura-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .aura-gradient-text {
+      background: linear-gradient(
+        105deg,
+        var(--aura-1) 0%,
+        #E2E8F0 35%,
+        var(--aura-2) 68%,
+        var(--aura-3) 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: auraShift 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes auraShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .aura-card {
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .aura-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        rgba(var(--aura-1-rgb), 0.13),
+        rgba(var(--aura-2-rgb), 0.08) 38%,
+        rgba(var(--aura-3-rgb), 0.04) 60%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aura-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x) var(--mouse-y),
+        rgba(var(--aura-1-rgb), 0.92),
+        rgba(var(--aura-2-rgb), 0.72) 45%,
+        rgba(var(--aura-3-rgb), 0.52) 70%,
+        transparent 88%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .aura-card:hover::before,
+    .aura-card:hover::after {
+      opacity: 1;
+    }
+
+    .aura-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.8),
+        0 0 32px -12px rgba(var(--aura-1-rgb), 0.22);
+    }
+
+    .aura-card > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    .aura-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(var(--aura-1-rgb), 0.22), rgba(var(--aura-2-rgb), 0.18), rgba(var(--aura-3-rgb), 0.2));
+      border: 1px solid rgba(var(--aura-1-rgb), 0.55);
+      box-shadow: 0 0 24px -6px rgba(var(--aura-1-rgb), 0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .aura-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(160px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.28), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .aura-btn:hover::before {
+      opacity: 1;
+    }
+
+    .aura-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--aura-1);
+      box-shadow: 0 0 36px -4px rgba(var(--aura-1-rgb), 0.65), 0 0 18px -6px rgba(var(--aura-2-rgb), 0.5);
+    }
+
+    .aura-dot {
+      background: var(--aura-1);
+      box-shadow: 0 0 12px var(--aura-1), 0 0 24px rgba(var(--aura-1-rgb), 0.6);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-spin-sync {
+      animation: spinSlow 0.9s linear infinite;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--aura-1-rgb), 0.45);
+    }
+
+    .timeline-spine {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--aura-1) 8%,
+        var(--aura-2) 48%,
+        var(--aura-3) 88%,
+        transparent 100%
+      );
+    }
+
+    .modal-backdrop {
+      background: rgba(3, 4, 8, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .velocity-bar {
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Live Animated Soul Aura Canvas -->
+  <canvas id="aura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Architectural Dot/Line Grid -->
+  <div class="architectural-grid" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       1. FLOATING GLASS NAVBAR
+       ============================================================ -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto rounded-2xl border border-white/10 bg-[#080A12]/80 backdrop-blur-xl px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.85)]">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full aura-dot"></span>
+        <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">JANIISH</span>
+        <span class="hidden sm:inline-flex items-center font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300 group-hover:border-white/20 transition-colors">
+          // PHANTOM-JAMME
+        </span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <div class="hidden lg:flex items-center gap-1 text-sm text-slate-300">
+        <a href="#stack" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.06] transition-colors">Stack</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.06] transition-colors">Projects</a>
+        <a href="#timeline" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.06] transition-colors flex items-center gap-1.5">
+          <span>GitHub Timeline</span>
+          <span id="nav-repo-count" class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">27</span>
+        </a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.06] transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Live GitHub Status Pill -->
+        <a href="#timeline" id="nav-sync-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] font-mono text-slate-300 transition-all" title="View Live GitHub Sync & Timeline">
+          <span id="nav-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span id="nav-sync-label">SYNC</span>
+        </a>
+
+        <!-- Segmented Aura Mode Switcher -->
+        <div class="hidden xl:flex items-center p-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-medium" role="group" aria-label="Aura Mode Switcher">
+          <button type="button" data-aura-btn="balanced" class="aura-mode-btn px-2.5 py-1 rounded-lg transition-all text-white bg-white/15 shadow-sm">Balanced</button>
+          <button type="button" data-aura-btn="cyan" class="aura-mode-btn px-2.5 py-1 rounded-lg transition-all text-slate-400 hover:text-white">Cyan</button>
+          <button type="button" data-aura-btn="forge" class="aura-mode-btn px-2.5 py-1 rounded-lg transition-all text-slate-400 hover:text-white">Forge</button>
+        </div>
+
+        <!-- Cmd+K Trigger -->
+        <button id="open-cmdk" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-all" title="Open Command Palette (Cmd+K / Ctrl+K)">
+          <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          <span>⌘K</span>
+        </button>
+
+        <!-- Primary Connect CTA -->
+        <a href="#contact" class="aura-btn track-cursor hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-white">
+          <span>Connect</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 hover:text-white" aria-label="Toggle menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/10 bg-[#0A0C14]/95 backdrop-blur-xl p-4 space-y-3 shadow-2xl">
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <a href="#stack" class="mobile-nav-link px-3 py-2 rounded-xl bg-white/[0.04] text-slate-200 hover:bg-white/10">Stack</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-xl bg-white/[0.04] text-slate-200 hover:bg-white/10">Projects</a>
+        <a href="#timeline" class="mobile-nav-link px-3 py-2 rounded-xl bg-white/[0.04] text-slate-200 hover:bg-white/10">GitHub Timeline</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl bg-white/[0.04] text-slate-200 hover:bg-white/10">Contact</a>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Aura Mood</p>
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button type="button" data-aura-btn="balanced" class="aura-mode-btn px-2 py-1.5 rounded-lg bg-white/15 text-white">Balanced</button>
+          <button type="button" data-aura-btn="cyan" class="aura-mode-btn px-2 py-1.5 rounded-lg bg-white/[0.04] text-slate-400">Cyan</button>
+          <button type="button" data-aura-btn="forge" class="aura-mode-btn px-2 py-1.5 rounded-lg bg-white/[0.04] text-slate-400">Forge</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="top" class="relative z-10 pt-28 sm:pt-36 pb-24 px-4 sm:px-6">
+
+    <!-- ============================================================
+         2. HERO SECTION + LIVE GITHUB PROFILE STRIP
+         ============================================================ -->
+    <section class="max-w-6xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Live GitHub Connected Pill -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md text-xs sm:text-[13px] text-slate-200 mb-7 shadow-[0_0_25px_-8px_rgba(var(--aura-1-rgb),0.4)]">
+          <img id="hero-avatar" src="https://avatars.githubusercontent.com/u/238246151?v=4" alt="Janiish GitHub avatar" class="w-5 h-5 rounded-full border border-white/25 object-cover" />
+          <span class="font-mono text-cyan-300" id="hero-handle">@Janiish</span>
+          <span class="text-slate-600">•</span>
+          <span class="font-medium">B.E. CSBS • 8.5 CGPA • Chennai • GATE CSE Aspirant</span>
+          <span class="text-slate-600 hidden sm:inline">•</span>
+          <span id="hero-latest-chip" class="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Latest: BeaconDNS
+          </span>
+        </div>
+
+        <!-- Display Headline -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.08] text-white mb-6">
+          Engineering <span class="aura-gradient-text">Full-Stack SaaS</span>, Security Systems &amp; Real-Time 3D/AR.
+        </h1>
+
+        <!-- Crisp Subheadline -->
+        <p class="text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-9">
+          I'm <span class="text-slate-100 font-semibold">Janiish R</span> — directly synced with my live GitHub. Building local DNS &amp; threat-intel systems in <span class="text-slate-200 font-mono text-sm sm:text-base">Go</span> &amp; <span class="text-slate-200 font-mono text-sm sm:text-base">Rust</span>, SaaS apps with <span class="text-slate-200">Next.js &amp; Neon PostgreSQL</span>, and interactive <span class="text-slate-200">Unity 6 &amp; WebAR</span> worlds.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+          <a href="#timeline" class="aura-btn track-cursor inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white">
+            <span>Explore GitHub Timeline</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.09] border border-white/12 hover:border-white/25 backdrop-blur-md transition-all">
+            <span>Browse Builds (<span id="hero-repo-count">27</span>)</span>
+          </a>
+          <a id="hero-github-link" href="https://github.com/Janiish" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.09] border border-white/12 hover:border-white/25 backdrop-blur-md transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive SaaS Telemetry & Live Terminal Showcase Card -->
+      <div id="terminal-showcase" class="aura-card track-cursor max-w-5xl mx-auto shadow-[0_30px_90px_-30px_rgba(0,0,0,0.95)]">
+        <!-- Window Chrome Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-white/[0.02]">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400 hidden sm:inline">phantom-jamme@github:~</span>
+          </div>
+
+          <!-- Window Tabs -->
+          <div class="flex items-center gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10 text-xs font-mono">
+            <button id="tab-terminal" type="button" class="px-3 py-1.5 rounded-lg bg-white/12 text-white transition-all">
+              interactive-terminal.sh
+            </button>
+            <button id="tab-telemetry" type="button" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all">
+              live-github-telemetry
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: Interactive Terminal -->
+        <div id="panel-terminal" class="p-4 sm:p-6 font-mono text-xs sm:text-sm">
+          <div id="terminal-output" class="space-y-2.5 max-h-64 overflow-y-auto pr-2 mb-4 text-slate-300">
+            <div class="text-slate-400">
+              <span class="text-cyan-400">➜</span> <span class="text-amber-400">~</span> Welcome to <span class="text-white font-semibold">PHANTOM-JAMME OS v3.0</span> (GitHub Connected). Type <span class="text-cyan-300">help</span> or click a chip below.
+            </div>
+            <div class="pl-4 border-l border-cyan-400/30 text-slate-300">
+              <div><span class="text-violet-300">USER</span>: Janiish R (B.E. CSBS, Dhaanish Ahmed College of Engineering — Class of 2029)</div>
+              <div><span class="text-violet-300">GITHUB</span>: <span class="text-cyan-300" id="term-gh-summary">github.com/Janiish • 27 public repos • active Oct 2025 → Dec 2026</span></div>
+              <div><span class="text-violet-300">LATEST</span>: <span class="text-emerald-400" id="term-latest-repo">BeaconDNS (Go DNS Proxy &amp; Exfiltration Detector)</span></div>
+            </div>
+          </div>
+
+          <!-- Quick Command Chips -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-3">
+            <span class="text-[11px] text-slate-500 mr-1">Quick run:</span>
+            <button type="button" data-cmd="github" class="cmd-chip px-2.5 py-1 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/30 text-[11px] text-cyan-200 transition-all">github</button>
+            <button type="button" data-cmd="latest" class="cmd-chip px-2.5 py-1 rounded-lg bg-emerald-400/10 hover:bg-emerald-400/20 border border-emerald-400/30 text-[11px] text-emerald-200 transition-all">latest</button>
+            <button type="button" data-cmd="timeline" class="cmd-chip px-2.5 py-1 rounded-lg bg-violet-400/10 hover:bg-violet-400/20 border border-violet-400/30 text-[11px] text-violet-200 transition-all">timeline</button>
+            <button type="button" data-cmd="repos" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/40 text-[11px] text-slate-300 hover:text-cyan-200 transition-all">repos</button>
+            <button type="button" data-cmd="skills" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/40 text-[11px] text-slate-300 hover:text-cyan-200 transition-all">skills</button>
+            <button type="button" data-cmd="whoami" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/40 text-[11px] text-slate-300 hover:text-cyan-200 transition-all">whoami</button>
+            <button type="button" data-cmd="aura" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-400/15 border border-white/10 hover:border-amber-400/40 text-[11px] text-slate-300 hover:text-amber-200 transition-all">aura</button>
+            <button type="button" data-cmd="goals" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-violet-400/15 border border-white/10 hover:border-violet-400/40 text-[11px] text-slate-300 hover:text-violet-200 transition-all">goals</button>
+            <button type="button" data-cmd="help" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 transition-all">help</button>
+            <button type="button" data-cmd="clear" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-rose-400/15 border border-white/10 hover:border-rose-400/40 text-[11px] text-slate-400 hover:text-rose-200 transition-all">clear</button>
+          </div>
+
+          <form id="terminal-form" class="flex items-center gap-2 bg-black/45 border border-white/10 focus-within:border-cyan-400/50 rounded-xl px-3.5 py-2.5 transition-colors">
+            <span class="text-cyan-400 font-bold">❯</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Try: github, latest, timeline, repos, skills, whoami, aura, goals..."
+              class="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none text-xs sm:text-sm"
+            />
+            <button type="submit" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-slate-200 transition-colors">Enter</button>
+          </form>
+        </div>
+
+        <!-- TAB 2: Live GitHub Telemetry -->
+        <div id="panel-telemetry" class="hidden p-5 sm:p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                <span>PUBLIC_REPOS</span>
+                <span class="text-cyan-400" id="tele-sync-badge">LIVE</span>
+              </div>
+              <div class="text-3xl font-extrabold text-white tracking-tight" id="tele-repo-count">27</div>
+              <p class="text-xs text-slate-400 mt-1.5" id="tele-deployed-count">4 live Vercel deployments</p>
+            </div>
+
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                <span>LATEST_PUSH</span>
+                <span class="text-emerald-400">ACTIVE</span>
+              </div>
+              <div class="text-lg font-bold text-white tracking-tight truncate" id="tele-latest-name">BeaconDNS</div>
+              <p class="text-xs text-slate-400 mt-1.5" id="tele-latest-date">Dec 20, 2026 • Go</p>
+            </div>
+
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                <span>ACADEMIC_INDEX</span>
+                <span class="text-amber-400">RANK 3</span>
+              </div>
+              <div class="text-3xl font-extrabold text-white tracking-tight">8.5 <span class="text-sm font-medium text-slate-400">CGPA</span></div>
+              <p class="text-xs text-slate-400 mt-1.5">Sem 1: <span class="text-cyan-300 font-semibold">9.00 GPA</span> (Class of 2029)</p>
+            </div>
+
+            <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                <span>ACTIVE_SINCE</span>
+                <span class="text-violet-400">JOURNEY</span>
+              </div>
+              <div class="text-2xl font-extrabold text-white tracking-tight mt-0.5" id="tele-created-year">Oct 2025</div>
+              <p class="text-xs text-slate-400 mt-2">GATE CSE &amp; <span class="text-violet-300">Quick What If - Panda</span></p>
+            </div>
+          </div>
+
+          <!-- Language Composition Bar -->
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-slate-300 uppercase tracking-wider">GitHub Repository Language Breakdown</span>
+              <span class="font-mono text-[11px] text-slate-500" id="tele-lang-total">Primary languages across public repos</span>
+            </div>
+            <div id="lang-bar" class="w-full h-3 rounded-full overflow-hidden flex bg-black/50 border border-white/10 mb-3"></div>
+            <div id="lang-legend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-mono text-slate-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. INTERACTIVE GITHUB JOURNEY TIMELINE ("WHAT I DID")
+         ============================================================ -->
+    <section id="timeline" class="max-w-6xl mx-auto mt-24 sm:mt-32 scroll-mt-28">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-300 mb-3">
+            <span class="w-6 h-px bg-cyan-400/60"></span>
+            <span>Live GitHub Connected</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            My Engineering <span class="aura-gradient-text">Timeline.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+            Auto-generated directly from my GitHub repository history, live push activity, hackathons, internships, and milestones — from my first website to production Go, AI security, and WebAR builds.
+          </p>
+        </div>
+
+        <!-- GitHub Sync Control Box -->
+        <div class="aura-card p-3 sm:p-3.5 flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 bg-black/45 border border-white/10 rounded-xl px-2.5 py-1.5">
+            <span class="font-mono text-xs text-slate-500">github.com/</span>
+            <input id="gh-username-input" type="text" value="Janiish" spellcheck="false" autocomplete="off" aria-label="GitHub username" class="w-24 sm:w-28 bg-transparent font-mono text-xs text-white focus:outline-none" />
+          </div>
+          <button id="gh-sync-btn" type="button" class="aura-btn track-cursor inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white">
+            <svg id="gh-sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Sync</span>
+          </button>
+          <span id="gh-status-badge" class="font-mono text-[10px] px-2 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300">SNAPSHOT</span>
+        </div>
+      </div>
+
+      <!-- Compact GitHub Stats & Monthly Activity Bar -->
+      <div class="reveal aura-card p-5 sm:p-6 mb-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-white">Build Velocity by Month</h3>
+              <span id="velocity-selected-pill" class="hidden font-mono text-[11px] px-2 py-0.5 rounded-md bg-cyan-400/15 border border-cyan-400/30 text-cyan-300"></span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Click any month bar to filter what I created &amp; pushed in that month.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+            <span class="text-slate-400">Synced: <span id="gh-last-synced" class="text-slate-200">Dec 20, 2026</span></span>
+            <button id="clear-month-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-cyan-200 transition-colors">
+              Clear month ×
+            </button>
+          </div>
+        </div>
+
+        <!-- Bar Chart Container -->
+        <div class="overflow-x-auto pb-1">
+          <div id="monthly-velocity-chart" class="flex items-end gap-1.5 sm:gap-2 min-w-[540px] h-32 pt-6 px-1"></div>
+        </div>
+
+        <!-- Live Recent Push Events Ribbon -->
+        <div class="pt-4 border-t border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 aura-dot"></span>
+              Recent GitHub Push Stream
+            </span>
+            <span class="font-mono text-[11px] text-slate-500" id="events-summary-label">Loaded from /events/public</span>
+          </div>
+          <div id="recent-events-strip" class="flex gap-2 overflow-x-auto pb-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Era Quick-Jump Pills + Timeline Filters -->
+      <div class="reveal flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs font-medium">
+          <button type="button" data-tl-filter="all" class="tl-filter-btn px-3 py-1.5 rounded-xl bg-white/15 text-white transition-all">All (<span id="tl-count-all">0</span>)</button>
+          <button type="button" data-tl-filter="created" class="tl-filter-btn px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">New Repos</button>
+          <button type="button" data-tl-filter="updated" class="tl-filter-btn px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">Active Pushes</button>
+          <button type="button" data-tl-filter="milestone" class="tl-filter-btn px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">Milestones &amp; Certs</button>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="flex items-center gap-2 text-xs font-mono">
+          <button type="button" id="tl-sort-btn" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white transition-colors">
+            Newest First ↓
+          </button>
+          <button type="button" id="tl-layout-btn" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white transition-colors">
+            Grouped View
+          </button>
+        </div>
+      </div>
+
+      <!-- Journey Era Summary Chips -->
+      <div id="era-strip" class="reveal grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-10"></div>
+
+      <!-- Dynamic Timeline Spine -->
+      <div class="relative pl-6 sm:pl-10">
+        <div class="timeline-spine absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 rounded-full"></div>
+        <div id="github-timeline-list" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. FLAGSHIP PROJECTS + ALL GITHUB REPOS EXPLORER
+         ============================================================ -->
+    <section id="projects" class="max-w-6xl mx-auto mt-28 sm:mt-36 scroll-mt-28">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-300 mb-3">
+            <span class="w-6 h-px bg-amber-400/60"></span>
+            <span>Builds &amp; Repositories</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Engineered for <span class="aura-gradient-text">Real-World Impact.</span>
+          </h2>
+        </div>
+
+        <!-- Mode Switcher: Curated Flagships vs All GitHub Repos -->
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs font-semibold shrink-0" role="tablist">
+          <button type="button" id="proj-mode-flagships" class="px-4 py-2 rounded-xl bg-white/15 text-white transition-all">
+            Flagship Builds (<span id="flagship-count">10</span>)
+          </button>
+          <button type="button" id="proj-mode-all" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-all">
+            All GitHub Repos (<span id="all-repos-count">27</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Flagship Filters -->
+      <div id="flagship-controls" class="reveal flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs font-medium w-fit mb-6">
+        <button type="button" data-filter="all" class="project-filter-btn px-3.5 py-2 rounded-xl bg-white/15 text-white transition-all">All</button>
+        <button type="button" data-filter="security" class="project-filter-btn px-3.5 py-2 rounded-xl text-slate-400 hover:text-white transition-all">Security &amp; Systems</button>
+        <button type="button" data-filter="fullstack" class="project-filter-btn px-3.5 py-2 rounded-xl text-slate-400 hover:text-white transition-all">Full-Stack &amp; Cloud</button>
+        <button type="button" data-filter="3d-ar" class="project-filter-btn px-3.5 py-2 rounded-xl text-slate-400 hover:text-white transition-all">3D &amp; AR</button>
+        <button type="button" data-filter="ai-hackathons" class="project-filter-btn px-3.5 py-2 rounded-xl text-slate-400 hover:text-white transition-all">AI &amp; Hackathons</button>
+      </div>
+
+      <!-- All GitHub Repos Controls -->
+      <div id="all-repos-controls" class="hidden mb-6 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input id="repo-search-input" type="text" placeholder="Search repositories by name, description, or tech..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/50 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+          </div>
+          <select id="repo-sort-select" aria-label="Sort repositories" class="px-3.5 py-2.5 rounded-xl bg-[#0B0E18] border border-white/10 focus:border-cyan-400/50 text-xs font-mono text-slate-200 focus:outline-none">
+            <option value="pushed">Sort: Latest Push</option>
+            <option value="created">Sort: Date Created</option>
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="stars">Sort: Stars</option>
+          </select>
+        </div>
+        <div id="repo-lang-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Projects / Repos Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ============================================================
+         5. ASYMMETRIC SAAS BENTO GRID ("CAPABILITIES & STACK")
+         ============================================================ -->
+    <section id="stack" class="max-w-6xl mx-auto mt-28 sm:mt-36 scroll-mt-28">
+      <div class="reveal mb-10">
+        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-violet-300 mb-3">
+          <span class="w-6 h-px bg-violet-400/60"></span>
+          <span>Capabilities &amp; Stack</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Full-Spectrum Engineering <span class="text-slate-400">from Silicon to Spatial Web.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Card 1 (Large): Security, Systems & Backend -->
+        <article class="reveal aura-card track-cursor md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 text-cyan-300">SECURITY &amp; SYSTEMS</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2.5">Cybersecurity, Backend &amp; Systems</h3>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-6">
+              Architecting local DNS proxies, covert-channel exfiltration detectors, LLM security gateways, headless CLIs, and hybrid CTI pipelines with memory-safe languages and cloud-native tooling.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Go</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Rust</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Python (FastAPI)</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Java (Spring Boot)</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">C / C++</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Kali Linux</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">picoCTF &amp; CyLab</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">AWS S3 Auto-Remediation</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">SQLite WAL</span>
+          </div>
+        </article>
+
+        <!-- Card 2 (Medium): Full-Stack SaaS -->
+        <article class="reveal aura-card track-cursor md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-violet-400/10 border border-violet-400/25 text-violet-300">FULL-STACK SAAS</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2.5">Modern Web &amp; Cloud SaaS</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Shipping responsive, type-safe platforms with serverless PostgreSQL, dynamic UPI/PDF workflows, automated WhatsApp reminders, and Vercel CI/CD.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Next.js</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">React (Vite)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Node / Express</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Prisma ORM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Neon PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">MongoDB</span>
+          </div>
+        </article>
+
+        <!-- Card 3 (Medium): 3D, WebAR & Agentic Pipelines -->
+        <article class="reveal aura-card track-cursor md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12m0 0l9-5m-9 5L3 7"/></svg>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300">CREATIVE FORGE</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2.5">3D, WebAR &amp; Agentic AI</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Crafting 10-level Unity 6 games, browser-based indoor AR wayfinding, custom Blender assets, and AI-assisted MCP &amp; agentic web workflows.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Unity 6 (C#)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Three.js</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">8th Wall WebAR</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Blender</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">MCP Servers</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">GLiNER / CTI</span>
+          </div>
+        </article>
+
+        <!-- Card 4 (Wide): Hardware, Mobile & Infinite Marquee -->
+        <article class="reveal aura-card track-cursor md:col-span-7 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Hardware, Mobile &amp; Continuous Arsenal</span>
+              <span class="font-mono text-[11px] text-slate-500">HOVER TO PAUSE</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Embedded Systems, Android &amp; Cloud Ecosystem</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/25 font-mono text-xs text-emerald-200">ESP32-S3</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/25 font-mono text-xs text-emerald-200">Arduino</span>
+              <span class="px-2.5 py-1 rounded-lg bg-violet-400/10 border border-violet-400/25 font-mono text-xs text-violet-200">Kotlin (Android)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/25 font-mono text-xs text-amber-200">AWS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 font-mono text-xs text-cyan-200">Docker</span>
+            </div>
+          </div>
+
+          <div class="relative overflow-hidden py-3 -mx-2" style="mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+            <div class="marquee-track gap-3">
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">Go</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Rust</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-white">Next.js</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">TypeScript</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">React (Vite)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Python</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Java (Spring Boot)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">Neon PostgreSQL</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-violet-200">Prisma ORM</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">SQLite WAL</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Unity 6 (C#)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-violet-200">Three.js</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">8th Wall WebAR</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Blender</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">Kali Linux</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">ESP32-S3</span>
+              <!-- Duplicate for seamless marquee -->
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">Go</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Rust</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-white">Next.js</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">TypeScript</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">React (Vite)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">Python</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Java (Spring Boot)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">Neon PostgreSQL</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-violet-200">Prisma ORM</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">SQLite WAL</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Unity 6 (C#)</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-violet-200">Three.js</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">8th Wall WebAR</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-amber-200">Blender</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-cyan-200">Kali Linux</span>
+              <span class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-emerald-200">ESP32-S3</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. LUMINOUS SAAS CONVERSION FOOTER & CONTACT SECTION
+         ============================================================ -->
+    <section id="contact" class="max-w-6xl mx-auto mt-28 sm:mt-36 scroll-mt-28">
+      <div class="reveal aura-card track-cursor p-7 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-xs text-cyan-300">
+              <span class="w-2 h-2 rounded-full aura-dot"></span>
+              <span>OPEN FOR COLLABORATIONS &amp; INTERNSHIPS</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              Ready to build something <span class="aura-gradient-text">secure &amp; unforgettable?</span>
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Whether it's a low-level Go/Rust security tool, a full-stack SaaS product, or an interactive 3D/AR experience — let's connect and ship something extraordinary.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="copy-email-btn" type="button" class="aura-btn track-cursor inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Copy jammerag@gmail.com</span>
+              </button>
+
+              <a id="footer-github-link" href="https://github.com/Janiish" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-sm font-medium text-slate-200 transition-all">
+                <span>GitHub</span>
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/janiish-r-a36373372" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-sm font-medium text-slate-200 transition-all">
+                <span>LinkedIn</span>
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form id="contact-form" class="space-y-4 rounded-2xl bg-black/35 border border-white/10 p-5 sm:p-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono text-slate-400 mb-1.5">YOUR NAME</label>
+                  <input id="contact-name" type="text" required placeholder="Alex Chen" class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono text-slate-400 mb-1.5">YOUR EMAIL</label>
+                  <input id="contact-email" type="email" required placeholder="alex@company.com" class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-mono text-slate-400 mb-1.5">TRANSMISSION</label>
+                <textarea id="contact-message" rows="3" required placeholder="Tell me about your project, product idea, or engineering role..." class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" class="aura-btn track-cursor w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+              <p id="contact-status" class="hidden text-xs font-mono text-emerald-400 text-center pt-1"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono px-2">
+        <div>© 2026 Janiish R // PHANTOM-JAMME. Built in Chennai, India.</div>
+        <div class="flex items-center gap-4">
+          <span>Live GitHub REST API Sync</span>
+          <span>•</span>
+          <span>Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">⌘K</kbd></span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       COMMAND PALETTE (Cmd+K / Ctrl+K)
+       ============================================================ -->
+  <div id="cmdk-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-[12vh] px-4" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="w-full max-w-xl rounded-2xl border border-white/15 bg-[#0A0D16]/95 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        <input id="cmdk-input" type="text" placeholder="Search sections, GitHub actions, aura modes..." class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <button id="close-cmdk" type="button" class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300 hover:text-white">ESC</button>
+      </div>
+      <div id="cmdk-list" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+      <div class="px-4 py-2.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-[11px] font-mono text-slate-500">
+        <span>↑↓ Navigate • ↵ Execute</span>
+        <span>PHANTOM-JAMME // COMMANDS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PROJECT / REPO ARCHITECTURE MODAL
+       ============================================================ -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Project Architecture">
+    <div class="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0A0D16]/95 shadow-[0_30px_100px_-15px_rgba(0,0,0,0.95)] overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-badge" class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-cyan-300"></span>
+          <span id="modal-subtitle" class="font-mono text-xs text-slate-500">ARCHITECTURE BRIEF</span>
+        </div>
+        <button id="close-project-modal" type="button" class="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/15 text-slate-300 hover:text-white transition-colors" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="project-modal-body" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0D111C]/95 border border-cyan-400/40 shadow-[0_12px_35px_-10px_rgba(0,240,255,0.45)] backdrop-blur-xl text-sm text-white">
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span id="toast-message">Updated!</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT: AURA ENGINE, LIVE GITHUB SYNC, TIMELINE, EXPLORER
+       ============================================================ -->
+  <script>
+    /* ------------------------------------------------------------
+       0. UTILITIES & LANGUAGE COLORS
+       ------------------------------------------------------------ */
+    const LANG_COLORS = {
+      TypeScript: '#3178C6',
+      JavaScript: '#F7DF1E',
+      Python: '#3572A5',
+      Go: '#00ADD8',
+      Rust: '#DEA584',
+      Java: '#B07219',
+      HTML: '#E34C26',
+      CSS: '#A78BFA',
+      'C#': '#178600',
+      C: '#94A3B8',
+      'C++': '#F34B7D',
+      Kotlin: '#A97BFF',
+      Other: '#64748B'
+    };
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(iso, opts = { month: 'short', day: 'numeric', year: 'numeric' }) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('en-US', opts);
+    }
+
+    function monthKey(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return 'unknown';
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function monthLabel(key) {
+      const [y, m] = key.split('-').map(Number);
+      if (!y || !m) return key;
+      return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    }
+
+    function monthShort(key) {
+      const [y, m] = key.split('-').map(Number);
+      if (!y || !m) return key;
+      return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+    }
+
+    function relativeAgo(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const diffMs = Date.now() - d.getTime();
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return 'just now';
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      if (days < 30) return `${days}d ago`;
+      return formatDate(iso, { month: 'short', year: 'numeric' });
+    }
+
+    /* ------------------------------------------------------------
+       1. VERIFIED GITHUB SNAPSHOT (Dec 20, 2026) — OFFLINE FALLBACK
+       ------------------------------------------------------------ */
+    const DEFAULT_GITHUB_USER = 'Janiish';
+    const CACHE_TTL_MS = 15 * 60 * 1000;
+
+    const GITHUB_SNAPSHOT = {
+      fetchedAt: '2026-12-20T10:15:00Z',
+      profile: {
+        login: 'Janiish',
+        name: 'Janiish',
+        bio: 'Like to code',
+        public_repos: 27,
+        followers: 0,
+        following: 0,
+        created_at: '2025-10-15T13:21:27Z',
+        updated_at: '2026-12-18T18:38:30Z',
+        html_url: 'https://github.com/Janiish',
+        avatar_url: 'https://avatars.githubusercontent.com/u/238246151?v=4'
+      },
+      repos: [
+        { name: 'BeaconDNS', description: 'Production-grade local DNS Proxy & Covert-Channel Exfiltration Detector (Go, React, TypeScript, SQLite WAL, Python raw DNS simulator)', language: 'Go', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-12-20T10:06:17Z', updated_at: '2026-12-20T10:06:53Z', pushed_at: '2026-12-20T10:06:49Z', html_url: 'https://github.com/Janiish/BeaconDNS', homepage: null, topics: [] },
+        { name: 'my-agentic-site-hackathon', description: null, language: 'JavaScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-12-14T13:44:05Z', updated_at: '2026-12-14T13:44:16Z', pushed_at: '2026-12-14T13:59:55Z', html_url: 'https://github.com/Janiish/my-agentic-site-hackathon', homepage: null, topics: [] },
+        { name: 'AWS-1', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-11-22T04:08:22Z', updated_at: '2026-11-22T04:11:18Z', pushed_at: '2026-11-22T04:11:15Z', html_url: 'https://github.com/Janiish/AWS-1', homepage: null, topics: [] },
+        { name: 'Home_Rent', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-08T14:37:25Z', updated_at: '2026-11-20T05:45:38Z', pushed_at: '2026-11-30T14:16:58Z', html_url: 'https://github.com/Janiish/Home_Rent', homepage: null, topics: [] },
+        { name: '2nd-year-portfolio', description: null, language: 'JavaScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-10-08T05:32:18Z', updated_at: '2026-10-08T05:40:48Z', pushed_at: '2026-10-08T05:37:23Z', html_url: 'https://github.com/Janiish/2nd-year-portfolio', homepage: 'https://2nd-year-portfolio.vercel.app', topics: [] },
+        { name: 'LeetCode_problem', description: null, language: 'Java', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-07-16T05:09:34Z', updated_at: '2026-10-08T05:14:16Z', pushed_at: '2026-12-20T04:35:25Z', html_url: 'https://github.com/Janiish/LeetCode_problem', homepage: null, topics: [] },
+        { name: 'SIH-Coal-Mining', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-09-23T05:29:14Z', updated_at: '2026-09-23T05:32:11Z', pushed_at: '2026-09-23T05:32:07Z', html_url: 'https://github.com/Janiish/SIH-Coal-Mining', homepage: null, topics: [] },
+        { name: 'SIH-ps2', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-09-21T12:54:45Z', updated_at: '2026-09-22T09:27:37Z', pushed_at: '2026-09-22T09:27:31Z', html_url: 'https://github.com/Janiish/SIH-ps2', homepage: null, topics: [] },
+        { name: 'chennai-flood-resilience-aws', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-09-19T05:08:32Z', updated_at: '2026-09-19T05:45:52Z', pushed_at: '2026-09-19T05:45:48Z', html_url: 'https://github.com/Janiish/chennai-flood-resilience-aws', homepage: null, topics: [] },
+        { name: 'shadow-intel', description: null, language: 'Python', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-23T01:34:27Z', updated_at: '2026-08-23T03:30:26Z', pushed_at: '2026-08-23T03:30:13Z', html_url: 'https://github.com/Janiish/shadow-intel', homepage: null, topics: [] },
+        { name: 'Real-Time-LLM-AI-Agent-Security-Gateway-AI-SPM-', description: null, language: 'Python', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-21T15:54:24Z', updated_at: '2026-08-21T15:54:51Z', pushed_at: '2026-08-21T15:54:45Z', html_url: 'https://github.com/Janiish/Real-Time-LLM-AI-Agent-Security-Gateway-AI-SPM-', homepage: null, topics: [] },
+        { name: 'Frontend_website_2', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-12T14:51:54Z', updated_at: '2026-08-12T14:59:00Z', pushed_at: '2026-08-12T14:57:52Z', html_url: 'https://github.com/Janiish/Frontend_website_2', homepage: 'https://frontend-website-2.vercel.app', topics: [] },
+        { name: 'Car_Frontend_website', description: null, language: 'JavaScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-12T12:15:22Z', updated_at: '2026-08-12T12:27:33Z', pushed_at: '2026-08-12T12:26:39Z', html_url: 'https://github.com/Janiish/Car_Frontend_website', homepage: 'https://car-frontend-website.vercel.app', topics: [] },
+        { name: '24-hour-hackathon-dhaanish', description: null, language: null, stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-08-04T11:53:30Z', updated_at: '2026-08-04T11:55:01Z', pushed_at: '2026-08-04T12:07:09Z', html_url: 'https://github.com/Janiish/24-hour-hackathon-dhaanish', homepage: null, topics: [] },
+        { name: 'Placement-_Student_Project', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-07-28T04:24:45Z', updated_at: '2026-07-28T11:19:12Z', pushed_at: '2026-07-28T11:19:04Z', html_url: 'https://github.com/Janiish/Placement-_Student_Project', homepage: null, topics: [] },
+        { name: 'HR-sentiment-and-flight-risk', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-07-28T09:57:08Z', updated_at: '2026-07-28T11:17:41Z', pushed_at: '2026-07-28T11:16:53Z', html_url: 'https://github.com/Janiish/HR-sentiment-and-flight-risk', homepage: null, topics: [] },
+        { name: 'Lab_Manual', description: null, language: 'Java', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-07-24T08:35:39Z', updated_at: '2026-07-25T08:29:16Z', pushed_at: '2026-07-25T08:28:41Z', html_url: 'https://github.com/Janiish/Lab_Manual', homepage: null, topics: [] },
+        { name: 'code_panda', description: null, language: 'JavaScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-04-28T14:09:15Z', updated_at: '2026-07-07T12:40:20Z', pushed_at: '2026-07-07T12:40:15Z', html_url: 'https://github.com/Janiish/code_panda', homepage: 'https://code-panda-theta.vercel.app', topics: [] },
+        { name: 'First_year_project_1', description: null, language: null, stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-06-26T11:27:36Z', updated_at: '2026-06-26T11:31:06Z', pushed_at: '2026-06-26T11:33:49Z', html_url: 'https://github.com/Janiish/First_year_project_1', homepage: null, topics: [] },
+        { name: 'Express_final', description: null, language: 'JavaScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-06-19T12:25:40Z', updated_at: '2026-06-19T12:27:50Z', pushed_at: '2026-06-19T12:27:46Z', html_url: 'https://github.com/Janiish/Express_final', homepage: null, topics: [] },
+        { name: 'malevolent-shrine-enter', description: null, language: 'TypeScript', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-02-28T04:03:46Z', updated_at: '2026-05-06T13:38:26Z', pushed_at: '2026-12-19T04:44:57Z', html_url: 'https://github.com/Janiish/malevolent-shrine-enter', homepage: 'https://malevolent-shrine-enter.vercel.app', topics: [] },
+        { name: 'MERN27', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-03-25T10:38:57Z', updated_at: '2026-03-25T12:49:15Z', pushed_at: '2026-04-16T13:35:04Z', html_url: 'https://github.com/Janiish/MERN27', homepage: null, topics: [] },
+        { name: 'Portfolio', description: 'About me', language: 'CSS', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2025-12-03T09:22:25Z', updated_at: '2026-03-16T15:38:46Z', pushed_at: '2026-03-16T15:38:43Z', html_url: 'https://github.com/Janiish/Portfolio', homepage: null, topics: [] },
+        { name: 'Project-x', description: null, language: null, stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-02-24T06:26:06Z', updated_at: '2026-02-24T06:26:06Z', pushed_at: '2026-02-24T06:26:06Z', html_url: 'https://github.com/Janiish/Project-x', homepage: null, topics: [] },
+        { name: 'JavaWebsite', description: null, language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-01-13T05:53:09Z', updated_at: '2026-01-13T07:16:08Z', pushed_at: '2026-01-13T07:16:05Z', html_url: 'https://github.com/Janiish/JavaWebsite', homepage: null, topics: [] },
+        { name: 'My-Books', description: null, language: null, stargazers_count: 0, forks_count: 0, fork: false, created_at: '2026-01-02T10:12:43Z', updated_at: '2026-01-02T10:15:18Z', pushed_at: '2026-01-02T10:15:15Z', html_url: 'https://github.com/Janiish/My-Books', homepage: null, topics: [] },
+        { name: 'My-First-own-Website', description: 'Just my first website', language: 'HTML', stargazers_count: 0, forks_count: 0, fork: false, created_at: '2025-12-03T05:56:08Z', updated_at: '2025-12-03T06:05:49Z', pushed_at: '2025-12-03T06:02:00Z', html_url: 'https://github.com/Janiish/My-First-own-Website', homepage: '', topics: ['portfolio-website'] }
+      ],
+      events: [
+        { type: 'PushEvent', repo: { name: 'Janiish/malevolent-shrine-enter' }, created_at: '2026-12-19T04:27:17Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-19T03:33:30Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-18T06:15:38Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-15T07:49:34Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/my-agentic-site-hackathon' }, created_at: '2026-12-14T13:59:56Z' },
+        { type: 'CreateEvent', repo: { name: 'Janiish/my-agentic-site-hackathon' }, created_at: '2026-12-14T13:44:13Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-12T03:54:22Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-11T14:54:23Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-09T05:42:47Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-07T01:17:58Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/LeetCode_problem' }, created_at: '2026-12-06T02:50:01Z' },
+        { type: 'PushEvent', repo: { name: 'Janiish/Home_Rent' }, created_at: '2026-11-30T14:16:59Z' },
+        { type: 'CreateEvent', repo: { name: 'Janiish/AWS-1' }, created_at: '2026-11-22T04:09:01Z' }
+      ]
+    };
+
+    /* Verified README-backed enrichments for Janiish's repositories */
+    const REPO_ENRICHMENT = {
+      BeaconDNS: {
+        displayTitle: 'BeaconDNS',
+        summary: 'Production-grade, 100% local DNS Proxy & Covert-Channel Exfiltration Detector built with Go, React + TypeScript, SQLite (WAL), and a Python raw DNS simulator.',
+        tag: 'Security'
+      },
+      'my-agentic-site-hackathon': {
+        displayTitle: 'AegisSec — Agentic Cyber-Hygiene Hub',
+        summary: 'Open Agentic Web application for discovering FIDO2 hardware keys, Zero-Trust blueprints, compliance templates, and interactive security audit packages.',
+        tag: 'Agentic Web'
+      },
+      Home_Rent: {
+        displayTitle: 'RentFlow (PropRent Manager)',
+        summary: 'Smart property & rent management platform tracking properties, tenancies, dynamic UPI QR codes, printable PDF receipts, and automated WhatsApp payment reminders.',
+        tag: 'Full-Stack SaaS'
+      },
+      'SIH-ps2': {
+        displayTitle: 'LunarSync-AI (SIH26166)',
+        summary: 'Smart India Hackathon multi-modal, sun-angle & scale-invariant lunar image registration across ISRO Chandrayaan-2 OHRC (~0.25 m/px) and TMC-2 (5 m/px) sensors.',
+        tag: 'SIH 2026'
+      },
+      'SIH-Coal-Mining': {
+        displayTitle: 'MineWatch Subsidence AI',
+        summary: 'SIH 2026 prototype for underground coal mine subsidence monitoring, anomaly detection, and early warning alerts.',
+        tag: 'SIH 2026'
+      },
+      'chennai-flood-resilience-aws': {
+        displayTitle: 'NeerVazhi (நீர்வழி) — Flood Tracker',
+        summary: 'Real-time, AI-powered crowdsourced Tamil Nadu urban flood & inundation response platform deployed on AWS architecture.',
+        tag: 'Cloud & AI'
+      },
+      'shadow-intel': {
+        displayTitle: 'shadow-intel — Hybrid CTI Engine',
+        summary: 'Cyber Threat Intelligence extraction engine fusing deterministic regexes with zero-shot NER (GLiNER) to parse unstructured dark web & threat reports.',
+        tag: 'Cybersecurity'
+      },
+      'Real-Time-LLM-AI-Agent-Security-Gateway-AI-SPM-': {
+        displayTitle: 'AI-Shield — LLM Security Gateway',
+        summary: 'Real-Time LLM & AI Agent Security Gateway (AI-SPM) built with FastAPI and Python 3.12 to inspect and guard agentic prompts & tool calls.',
+        tag: 'AI Security'
+      },
+      '2nd-year-portfolio': {
+        displayTitle: '2nd-Year Developer Portfolio',
+        summary: 'Interactive portfolio site deployed on Vercel showcasing second-year CSBS builds and web experiments.',
+        tag: 'Live Deploy'
+      },
+      code_panda: {
+        displayTitle: 'Code Panda',
+        summary: 'JavaScript web project built and deployed live on Vercel.',
+        tag: 'Live Deploy'
+      },
+      'malevolent-shrine-enter': {
+        displayTitle: 'Malevolent Shrine Interactive',
+        summary: 'TypeScript visual web experience continuously updated and hosted live on Vercel.',
+        tag: 'Creative Web'
+      },
+      LeetCode_problem: {
+        displayTitle: 'LeetCode DSA Solutions (Java)',
+        summary: 'Active Java data structures & algorithms practice repo pushed regularly throughout Dec 2026.',
+        tag: 'DSA Streak'
+      },
+      'HR-sentiment-and-flight-risk': {
+        displayTitle: 'HR Sentiment & Flight Risk',
+        summary: 'People-analytics project analyzing HR sentiment and employee attrition risk patterns.',
+        tag: 'Analytics'
+      },
+      'Placement-_Student_Project': {
+        displayTitle: 'Placement Student Project',
+        summary: 'Student placement dashboard & web project built during mid-2026.',
+        tag: 'Web App'
+      },
+      '24-hour-hackathon-dhaanish': {
+        displayTitle: '24-Hour Hackathon (Dhaanish)',
+        summary: 'Rapid prototype repo created during the 24-hour hackathon at Dhaanish Ahmed College of Engineering.',
+        tag: 'Hackathon'
+      },
+      'AWS-1': {
+        displayTitle: 'AWS Cloud Experiment (AWS-1)',
+        summary: 'TypeScript cloud engineering & AWS lab project pushed in Nov 2026.',
+        tag: 'Cloud'
+      },
+      Lab_Manual: {
+        displayTitle: 'CS Lab Manual (Java)',
+        summary: 'Structured Java lab implementations and academic coursework.',
+        tag: 'Academics'
+      },
+      Express_final: {
+        displayTitle: 'Express.js Final Build',
+        summary: 'Backend Express.js REST API project completing the Node/Express milestone.',
+        tag: 'Backend'
+      },
+      MERN27: {
+        displayTitle: 'MERN Stack Lab (MERN27)',
+        summary: 'Full-stack MERN fundamentals practice spanning frontend views and backend patterns.',
+        tag: 'Full-Stack'
+      },
+      Portfolio: {
+        displayTitle: 'First Portfolio Website',
+        summary: 'Early personal portfolio site (“About me”) built in CSS/HTML right after joining GitHub.',
+        tag: 'Milestone'
+      },
+      'My-First-own-Website': {
+        displayTitle: 'My First Own Website',
+        summary: 'Where the GitHub journey began — my very first shipped HTML site.',
+        tag: 'Origin'
+      },
+      Car_Frontend_website: {
+        displayTitle: 'Car Showcase Frontend',
+        summary: 'Responsive automotive showcase website deployed live on Vercel.',
+        tag: 'Live Deploy'
+      },
+      Frontend_website_2: {
+        displayTitle: 'Frontend Website v2',
+        summary: 'Modern UI/UX frontend build shipped live on Vercel.',
+        tag: 'Live Deploy'
+      }
+    };
+
+    /* Verified personal/academic/creator milestones not strictly tied to a single repo */
+    const PERSONAL_MILESTONES = [
+      {
+        id: 'ms-panda-fcc',
+        date: '2026-12-10T12:00:00Z',
+        title: 'Launched "Quick What If - Panda" & freeCodeCamp Certified',
+        subtitle: 'Creator & Certification',
+        description: 'Launched the Quick What If - Panda YouTube channel producing 9:16 animated & physics Shorts, and earned the freeCodeCamp Responsive Web Design Certification.',
+        accent: 'amber',
+        badges: ['YouTube Shorts', 'freeCodeCamp', 'Creator']
+      },
+      {
+        id: 'ms-chronocourier',
+        date: '2026-11-12T12:00:00Z',
+        title: 'ChronoCourier (Unity 6) & Rust Headless Music CLI',
+        subtitle: '3D Game Dev & Systems',
+        description: 'Engineered ChronoCourier (10-level 3D Unity 6 C# game with Blender assets & MCP workflows) alongside a SimpMusic-inspired headless YouTube Music CLI written in Rust.',
+        accent: 'cyan',
+        badges: ['Unity 6', 'C#', 'Blender', 'Rust CLI']
+      },
+      {
+        id: 'ms-campus-ar',
+        date: '2026-12-05T12:00:00Z',
+        title: 'Campus AR Navigator (WebAR)',
+        subtitle: 'Spatial Web Build',
+        description: 'Built an indoor campus AR navigation web app using 8th Wall SLAM tracking, Three.js, and Vite for mobile browser classroom wayfinding.',
+        accent: 'amber',
+        badges: ['8th Wall', 'Three.js', 'Vite', 'WebAR']
+      },
+      {
+        id: 'ms-ibm-adobe',
+        date: '2026-08-18T12:00:00Z',
+        title: 'IBM SkillsBuild & AICTE 6-Week Internship + Adobe Hackathon',
+        subtitle: 'Internship & Leadership',
+        description: 'Completed the 6-week Big Data & Business Management Internship (IBM SkillsBuild, AICTE & BharatCares), competed in the Adobe University Hackathon 2026, and served as Student Organizer for the Creative & Hobby Club.',
+        accent: 'violet',
+        badges: ['IBM SkillsBuild', 'AICTE', 'Adobe Hackathon']
+      },
+      {
+        id: 'ms-gate-codegalatta',
+        date: '2026-05-15T12:00:00Z',
+        title: 'GATE CSE 2028/2029 Track (PW Nirmaan) & CodeGalatta Certs',
+        subtitle: 'Core CS & Security Focus',
+        description: 'Started structured GATE CSE preparation targeting Intelligence Bureau (IB) Cybersecurity, backed by CodeGalatta certifications in C, C++, and Java.',
+        accent: 'emerald',
+        badges: ['GATE CSE', 'PW Nirmaan', 'C / C++ / Java']
+      },
+      {
+        id: 'ms-be-csbs',
+        date: '2025-10-15T13:21:27Z',
+        title: 'Joined GitHub & Started B.E. CSBS @ Dhaanish Ahmed College',
+        subtitle: 'Anna University • Class of 2029',
+        description: 'Kicked off my B.E. in Computer Science & Business Systems (8.5 CGPA overall; Sem 1: 9.00 GPA — Class Rank 3) and created my GitHub account @Janiish.',
+        accent: 'emerald',
+        badges: ['B.E. CSBS', '9.00 Sem 1 GPA', 'Rank 3']
+      }
+    ];
+
+    /* ------------------------------------------------------------
+       2. CURATED FLAGSHIP PROJECTS (DIRECTLY LINKED TO GITHUB)
+       ------------------------------------------------------------ */
+    const FLAGSHIP_PROJECTS = [
+      {
+        id: 'beacondns',
+        repoName: 'BeaconDNS',
+        title: 'BeaconDNS',
+        category: 'security',
+        categoryLabel: 'Security & Systems',
+        accent: 'cyan',
+        summary: 'Production-grade, 100% local DNS Proxy & Covert-Channel Exfiltration Detector in Go, React + TypeScript, SQLite (WAL), and Python.',
+        tech: ['Go', 'React', 'TypeScript', 'SQLite WAL', 'Python'],
+        architecture: [
+          'Intercepts live UDP/TCP DNS queries locally to inspect domains and detect covert-channel tunneling/exfiltration patterns.',
+          'Stores structured query telemetry and alerts in SQLite with Write-Ahead Logging (WAL) for concurrent low-latency reads.',
+          'Includes a React + TypeScript monitoring dashboard and a stdlib-only Python raw DNS packet simulator for repeatable testing.'
+        ]
+      },
+      {
+        id: 'aegissec',
+        repoName: 'my-agentic-site-hackathon',
+        title: 'AegisSec — Agentic Cyber Hub',
+        category: 'ai-hackathons',
+        categoryLabel: 'AI & Hackathons',
+        accent: 'amber',
+        summary: 'Open Agentic Web application for discovering FIDO2 hardware keys, Zero-Trust blueprints, compliance templates, and interactive security audits.',
+        tech: ['JavaScript', 'Agentic Web', 'Zero-Trust', 'FIDO2'],
+        architecture: [
+          'Built for the Cognizant Open Agentic Web Challenge with structured client-side agentic discovery workflows.',
+          'Curates Zero-Trust architecture blueprints, compliance templates, and actionable cyber-hygiene audit packages.',
+          'Zero-backend static architecture designed for instant browser execution and deterministic security checks.'
+        ]
+      },
+      {
+        id: 'rentflow',
+        repoName: 'Home_Rent',
+        title: 'RentFlow (PropRent Manager)',
+        category: 'fullstack',
+        categoryLabel: 'Full-Stack & Cloud',
+        accent: 'violet',
+        summary: 'Smart property & rent management SaaS tracking tenancies, dynamic UPI QR codes, printable PDF receipts, and automated WhatsApp reminders.',
+        tech: ['TypeScript', 'Next.js', 'Neon PostgreSQL', 'Prisma', 'OpenWA'],
+        architecture: [
+          'Multi-property ledger managing leases, rent cycles, payment statuses, and tenant histories in serverless Neon PostgreSQL via Prisma ORM.',
+          'Generates dynamic UPI QR payment codes and printable PDF rent receipts per billing cycle.',
+          'Integrates automated OpenWA WhatsApp workflows for scheduled rent reminders and confirmations.'
+        ]
+      },
+      {
+        id: 'shadow-intel',
+        repoName: 'shadow-intel',
+        title: 'shadow-intel (CTI Engine)',
+        category: 'security',
+        categoryLabel: 'Security & Systems',
+        accent: 'cyan',
+        summary: 'Enterprise hybrid Cyber Threat Intelligence extraction engine fusing deterministic regexes with zero-shot NER (GLiNER).',
+        tech: ['Python', 'GLiNER NER', 'Regex', 'CTI'],
+        architecture: [
+          'Parses unstructured dark web advisories and threat reports into structured Indicators of Compromise (IOCs).',
+          'Fuses fast deterministic regular expressions with GLiNER zero-shot named entity recognition for higher recall.',
+          'Produces normalized JSON intelligence suitable for SIEM ingestion and analyst triage.'
+        ]
+      },
+      {
+        id: 'ai-shield',
+        repoName: 'Real-Time-LLM-AI-Agent-Security-Gateway-AI-SPM-',
+        title: 'AI-Shield (LLM Security Gateway)',
+        category: 'security',
+        categoryLabel: 'Security & Systems',
+        accent: 'violet',
+        summary: 'Real-Time LLM & AI Agent Security Gateway (AI-SPM) built with FastAPI and Python 3.12 to guard agentic applications.',
+        tech: ['Python 3.12', 'FastAPI', 'AI-SPM', 'Security Gateway'],
+        architecture: [
+          'Sits between client apps and LLM/agent endpoints to enforce real-time safety policies and request inspection.',
+          'Monitors prompt injection patterns, sensitive data exposure, and risky tool invocations.',
+          'FastAPI async gateway architecture optimized for minimal proxy latency.'
+        ]
+      },
+      {
+        id: 'lunarsync-ai',
+        repoName: 'SIH-ps2',
+        title: 'LunarSync-AI (SIH26166)',
+        category: 'ai-hackathons',
+        categoryLabel: 'AI & Hackathons',
+        accent: 'violet',
+        summary: 'Smart India Hackathon multi-modal, sun-angle & scale-invariant image registration for ISRO Chandrayaan-2 (OHRC & TMC-2) datasets.',
+        tech: ['TypeScript', 'Computer Vision', 'ISRO Chandrayaan-2', 'SIH 2026'],
+        architecture: [
+          'Aligns high-resolution Chandrayaan-2 OHRC (~0.25 m/px) and TMC-2 (5 m/px) lunar imagery across lighting angles.',
+          'Built for Smart India Hackathon Problem Statement SIH26166 in planetary science & remote sensing.',
+          'Pairs multi-modal feature correspondence with an interactive geospatial review interface.'
+        ]
+      },
+      {
+        id: 'neervazhi',
+        repoName: 'chennai-flood-resilience-aws',
+        title: 'NeerVazhi — Flood Tracker',
+        category: 'fullstack',
+        categoryLabel: 'Full-Stack & Cloud',
+        accent: 'cyan',
+        summary: 'Real-time, AI-powered crowdsourced Tamil Nadu urban flood & inundation tracker built around AWS resilience patterns.',
+        tech: ['TypeScript', 'AWS', 'AI', 'Crowdsourced GIS'],
+        architecture: [
+          'Aggregates real-time urban waterlogging reports to visualize flood paths ("NeerVazhi") across Chennai and Tamil Nadu.',
+          'Designed with cloud-resilient AWS architecture patterns for high-traffic monsoon events.',
+          'Focuses on fast mobile reporting and clear neighborhood-level situational awareness.'
+        ]
+      },
+      {
+        id: 'minewatch-ai',
+        repoName: 'SIH-Coal-Mining',
+        title: 'MineWatch Subsidence AI',
+        category: 'ai-hackathons',
+        categoryLabel: 'AI & Hackathons',
+        accent: 'cyan',
+        summary: 'SIH 2026 AI-enabled underground coal mine subsidence monitoring and early warning dashboard.',
+        tech: ['TypeScript', 'AI/ML', 'Telemetry', 'SIH 2026'],
+        architecture: [
+          'Tracks continuous geotechnical sensor readings from underground coal mining zones.',
+          'Applies predictive risk scoring to surface early warning alerts before structural subsidence escalates.',
+          'Operational dashboard highlighting zone health, trends, and incident readiness.'
+        ]
+      },
+      {
+        id: 'chronocourier',
+        repoName: null,
+        title: 'ChronoCourier',
+        category: '3d-ar',
+        categoryLabel: '3D & AR',
+        accent: 'amber',
+        summary: '10-level 3D game engineered in Unity 6 (C#) with custom Blender assets and MCP-assisted development workflows.',
+        tech: ['Unity 6', 'C#', 'Blender', 'MCP Workflows'],
+        architecture: [
+          '10 progressively designed 3D levels with custom C# movement controllers, time mechanics, and physics.',
+          'Custom-modeled 3D environments and props crafted in Blender and optimized for real-time rendering.',
+          'Uses Model Context Protocol (MCP) workflows to accelerate Unity scene assembly and iteration.'
+        ]
+      },
+      {
+        id: 'campus-ar',
+        repoName: null,
+        title: 'Campus AR Navigator',
+        category: '3d-ar',
+        categoryLabel: '3D & AR',
+        accent: 'amber',
+        summary: 'Indoor campus AR navigation web app built with 8th Wall, Three.js, and Vite for mobile browser classroom wayfinding.',
+        tech: ['8th Wall', 'Three.js', 'Vite', 'WebAR'],
+        architecture: [
+          'Zero-install mobile WebAR experience powered by 8th Wall SLAM tracking directly in the browser.',
+          'Renders spatial 3D directional waypoints and floating room labels using Three.js.',
+          'Lightweight Vite build tuned for responsive campus-wide indoor navigation.'
+        ]
+      }
+    ];
+
+    /* ------------------------------------------------------------
+       3. APP STATE
+       ------------------------------------------------------------ */
+    const state = {
+      username: DEFAULT_GITHUB_USER,
+      syncSource: 'snapshot', // 'live' | 'cache' | 'snapshot'
+      fetchedAt: GITHUB_SNAPSHOT.fetchedAt,
+      profile: GITHUB_SNAPSHOT.profile,
+      repos: GITHUB_SNAPSHOT.repos,
+      events: GITHUB_SNAPSHOT.events,
+      selectedMonth: null,
+      tlFilter: 'all',
+      tlSort: 'desc',
+      tlGrouped: true,
+      projMode: 'flagships', // 'flagships' | 'all'
+      flagshipFilter: 'all',
+      repoSearch: '',
+      repoLang: 'all',
+      repoSort: 'pushed',
+      currentAuraMode: 'balanced'
+    };
+
+    /* ------------------------------------------------------------
+       4. LIVE GITHUB API SYNC ENGINE (with localStorage caching)
+       ------------------------------------------------------------ */
+    function getCacheKey(username) {
+      return `phantom_jamme_gh_v1_${username.toLowerCase()}`;
+    }
+
+    function setSyncUI(status, detail) {
+      const badge = document.getElementById('gh-status-badge');
+      const navDot = document.getElementById('nav-sync-dot');
+      const navLabel = document.getElementById('nav-sync-label');
+      const teleBadge = document.getElementById('tele-sync-badge');
+      const syncIcon = document.getElementById('gh-sync-icon');
+
+      if (status === 'loading') {
+        syncIcon.classList.add('animate-spin-sync');
+        badge.textContent = 'SYNCING...';
+        badge.className = 'font-mono text-[10px] px-2 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-cyan-300';
+        navDot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse';
+        navLabel.textContent = 'SYNCING';
+        return;
+      }
+
+      syncIcon.classList.remove('animate-spin-sync');
+      if (status === 'live') {
+        badge.textContent = 'LIVE API';
+        badge.className = 'font-mono text-[10px] px-2 py-1 rounded-lg bg-emerald-400/15 border border-emerald-400/35 text-emerald-300';
+        navDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        navLabel.textContent = 'LIVE';
+        teleBadge.textContent = 'LIVE';
+        teleBadge.className = 'text-emerald-400';
+      } else if (status === 'cache') {
+        badge.textContent = 'CACHED';
+        badge.className = 'font-mono text-[10px] px-2 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-cyan-300';
+        navDot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400';
+        navLabel.textContent = 'CACHED';
+        teleBadge.textContent = 'CACHED';
+        teleBadge.className = 'text-cyan-400';
+      } else {
+        badge.textContent = detail || 'SNAPSHOT';
+        badge.className = 'font-mono text-[10px] px-2 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300';
+        navDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        navLabel.textContent = 'SNAPSHOT';
+        teleBadge.textContent = 'SNAPSHOT';
+        teleBadge.className = 'text-amber-400';
+      }
+    }
+
+    async function syncGitHub(username = state.username, forceRefresh = false) {
+      const cleanUser = (username || DEFAULT_GITHUB_USER).trim().replace(/^@/, '');
+      if (!cleanUser) return;
+      state.username = cleanUser;
+      document.getElementById('gh-username-input').value = cleanUser;
+
+      // Try cache first when not forced
+      if (!forceRefresh) {
+        try {
+          const raw = localStorage.getItem(getCacheKey(cleanUser));
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Date.now() - new Date(parsed.fetchedAt).getTime() < CACHE_TTL_MS && Array.isArray(parsed.repos) && parsed.repos.length > 0) {
+              applyGitHubData(parsed, 'cache');
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      setSyncUI('loading');
+      try {
+        const headers = { Accept: 'application/vnd.github.v3+json' };
+        const [profileRes, reposRes, eventsRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`, { headers }),
+          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}/repos?per_page=100&sort=pushed`, { headers }),
+          fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}/events/public?per_page=100`, { headers })
+        ]);
+
+        if (!profileRes.ok || !reposRes.ok) {
+          throw new Error(profileRes.status === 403 ? 'Rate limited by GitHub API' : `GitHub returned ${profileRes.status}`);
+        }
+
+        const profile = await profileRes.json();
+        const repos = await reposRes.json();
+        const events = eventsRes.ok ? await eventsRes.json() : [];
+
+        const payload = {
+          fetchedAt: new Date().toISOString(),
+          profile,
+          repos: Array.isArray(repos) ? repos : [],
+          events: Array.isArray(events) ? events : []
+        };
+
+        try {
+          localStorage.setItem(getCacheKey(cleanUser), JSON.stringify(payload));
+        } catch (_) {}
+
+        applyGitHubData(payload, 'live');
+        if (forceRefresh) showToast(`Synced ${payload.repos.length} live repos from @${profile.login}!`);
+      } catch (err) {
+        if (cleanUser.toLowerCase() === DEFAULT_GITHUB_USER.toLowerCase()) {
+          applyGitHubData(GITHUB_SNAPSHOT, 'snapshot');
+          if (forceRefresh) showToast(`Using verified Dec 2026 snapshot (${err.message})`);
+        } else {
+          setSyncUI('snapshot', 'SYNC ERR');
+          showToast(`Could not load @${cleanUser}: ${err.message}`);
+        }
+      }
+    }
+
+    function applyGitHubData(data, source) {
+      state.syncSource = source;
+      state.fetchedAt = data.fetchedAt;
+      state.profile = data.profile;
+      state.repos = [...(data.repos || [])].sort((a, b) => new Date(b.pushed_at || b.created_at) - new Date(a.pushed_at || a.created_at));
+      state.events = data.events || [];
+      setSyncUI(source);
+      renderAllGitHubViews();
+    }
+
+    function getRepoDisplayInfo(repo) {
+      const isJaniish = state.username.toLowerCase() === DEFAULT_GITHUB_USER.toLowerCase();
+      const enrich = isJaniish ? REPO_ENRICHMENT[repo.name] : null;
+      return {
+        title: enrich?.displayTitle || repo.name,
+        summary: repo.description || enrich?.summary || `Public ${repo.language || 'code'} repository pushed on ${formatDate(repo.pushed_at || repo.created_at)}.`,
+        tag: enrich?.tag || (repo.homepage ? 'Live Deploy' : repo.language || 'Repository')
+      };
+    }
+
+    function computeLanguageStats(repos) {
+      const counts = {};
+      repos.forEach(r => {
+        const lang = r.language || 'Other';
+        counts[lang] = (counts[lang] || 0) + 1;
+      });
+      return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([lang, count]) => ({
+          lang,
+          count,
+          pct: repos.length ? Math.round((count / repos.length) * 100) : 0,
+          color: LANG_COLORS[lang] || LANG_COLORS.Other
+        }));
+    }
+
+    /* ------------------------------------------------------------
+       5. RENDER HERO, TELEMETRY & LANGUAGE BAR
+       ------------------------------------------------------------ */
+    function renderHeroAndTelemetry() {
+      const p = state.profile;
+      const repos = state.repos;
+      const total = repos.length;
+      const latest = repos[0];
+      const deployedCount = repos.filter(r => r.homepage && r.homepage.trim()).length;
+      const profileUrl = p.html_url || `https://github.com/${state.username}`;
+
+      document.getElementById('hero-avatar').src = p.avatar_url || GITHUB_SNAPSHOT.profile.avatar_url;
+      document.getElementById('hero-handle').textContent = `@${p.login || state.username}`;
+      document.getElementById('hero-repo-count').textContent = total;
+      document.getElementById('nav-repo-count').textContent = total;
+      document.getElementById('all-repos-count').textContent = total;
+      document.getElementById('flagship-count').textContent = FLAGSHIP_PROJECTS.length;
+      document.getElementById('hero-github-link').href = profileUrl;
+      document.getElementById('footer-github-link').href = profileUrl;
+      document.getElementById('gh-last-synced').textContent = `${formatDate(state.fetchedAt)} (${relativeAgo(state.fetchedAt)})`;
+
+      if (latest) {
+        const info = getRepoDisplayInfo(latest);
+        document.getElementById('hero-latest-chip').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Latest: ${escapeHtml(latest.name)}`;
+        document.getElementById('term-latest-repo').textContent = `${latest.name} — ${info.summary.slice(0, 72)}${info.summary.length > 72 ? '…' : ''}`;
+        document.getElementById('tele-latest-name').textContent = latest.name;
+        document.getElementById('tele-latest-date').textContent = `${formatDate(latest.pushed_at || latest.created_at)} • ${latest.language || 'Mixed'}`;
+      }
+
+      document.getElementById('term-gh-summary').textContent = `github.com/${p.login || state.username} • ${total} public repos • ${deployedCount} live deploys`;
+      document.getElementById('tele-repo-count').textContent = total;
+      document.getElementById('tele-deployed-count').textContent = `${deployedCount} live deployed app${deployedCount === 1 ? '' : 's'}`;
+      document.getElementById('tele-created-year').textContent = formatDate(p.created_at, { month: 'short', year: 'numeric' });
+
+      // Language bar
+      const stats = computeLanguageStats(repos);
+      const bar = document.getElementById('lang-bar');
+      const legend = document.getElementById('lang-legend');
+      bar.innerHTML = stats.map(s => `
+        <div style="width:${Math.max(s.pct, 2)}%; background:${s.color};" title="${escapeHtml(s.lang)}: ${s.count} repos (${s.pct}%)" class="h-full transition-all duration-500"></div>
+      `).join('');
+      legend.innerHTML = stats.map(s => `
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+          <span class="text-white">${escapeHtml(s.lang)}</span>
+          <span class="text-slate-500">${s.count} (${s.pct}%)</span>
+        </span>
+      `).join('');
+      document.getElementById('tele-lang-total').textContent = `${stats.length} languages across ${total} repos`;
+    }
+
+    /* ------------------------------------------------------------
+       6. BUILD UNIFIED "WHAT I DID" TIMELINE ITEMS
+       ------------------------------------------------------------ */
+    function buildTimelineItems() {
+      const items = [];
+      const isJaniish = state.username.toLowerCase() === DEFAULT_GITHUB_USER.toLowerCase();
+
+      // Repo creation + distinct push-update events
+      state.repos.forEach(repo => {
+        const info = getRepoDisplayInfo(repo);
+        const createdM = monthKey(repo.created_at);
+        const pushedM = monthKey(repo.pushed_at || repo.created_at);
+        const lang = repo.language || 'Code';
+        const langColor = LANG_COLORS[repo.language] || LANG_COLORS.Other;
+
+        items.push({
+          id: `create-${repo.name}`,
+          type: 'created',
+          date: repo.created_at,
+          month: createdM,
+          title: info.title,
+          repoName: repo.name,
+          subtitle: `Created repo • ${info.tag}`,
+          description: info.summary,
+          language: lang,
+          langColor,
+          url: repo.html_url,
+          homepage: repo.homepage,
+          badges: [
+            'New Repo',
+            ...(repo.homepage ? ['Live Demo'] : []),
+            ...(repo.topics || []).slice(0, 2)
+          ]
+        });
+
+        // If repo received pushes in a later month than creation, show that continuation too!
+        if (repo.pushed_at && pushedM !== createdM) {
+          items.push({
+            id: `push-${repo.name}`,
+            type: 'updated',
+            date: repo.pushed_at,
+            month: pushedM,
+            title: `Updated ${info.title}`,
+            repoName: repo.name,
+            subtitle: `Active push update (started ${formatDate(repo.created_at, { month: 'short', year: 'numeric' })})`,
+            description: `Continued development and pushed updates to ${repo.name}. ${info.summary}`,
+            language: lang,
+            langColor,
+            url: repo.html_url,
+            homepage: repo.homepage,
+            badges: ['Active Push', ...(repo.homepage ? ['Live'] : [])]
+          });
+        }
+      });
+
+      // Merge verified academic/hackathon/creator milestones when viewing Janiish
+      if (isJaniish) {
+        PERSONAL_MILESTONES.forEach(ms => {
+          items.push({
+            id: ms.id,
+            type: 'milestone',
+            date: ms.date,
+            month: monthKey(ms.date),
+            title: ms.title,
+            repoName: null,
+            subtitle: ms.subtitle,
+            description: ms.description,
+            language: null,
+            langColor: ms.accent === 'amber' ? '#FF8A00' : ms.accent === 'violet' ? '#A78BFA' : ms.accent === 'emerald' ? '#34D399' : '#00F0FF',
+            url: null,
+            homepage: null,
+            accent: ms.accent,
+            badges: ms.badges
+          });
+        });
+      }
+
+      return items;
+    }
+
+    /* ------------------------------------------------------------
+       7. RENDER VELOCITY CHART, EVENTS STRIP, ERAS & TIMELINE
+       ------------------------------------------------------------ */
+    function renderVelocityAndEvents(allItems) {
+      // Group counts by month across ALL items
+      const monthCounts = {};
+      allItems.forEach(item => {
+        if (!item.month || item.month === 'unknown') return;
+        if (!monthCounts[item.month]) monthCounts[item.month] = { created: 0, updated: 0, milestone: 0, total: 0 };
+        monthCounts[item.month][item.type]++;
+        monthCounts[item.month].total++;
+      });
+
+      const keys = Object.keys(monthCounts).sort();
+      const maxVal = Math.max(1, ...keys.map(k => monthCounts[k].total));
+      const chart = document.getElementById('monthly-velocity-chart');
+
+      chart.innerHTML = keys.map(k => {
+        const c = monthCounts[k];
+        const heightPct = Math.max(14, Math.round((c.total / maxVal) * 100));
+        const active = state.selectedMonth === k;
+        return `
+          <button type="button" data-month="${k}" class="month-bar-btn flex-1 min-w-[38px] flex flex-col items-center gap-1.5 group focus:outline-none" title="${monthLabel(k)}: ${c.created} created, ${c.updated} updated, ${c.milestone} milestones">
+            <span class="font-mono text-[10px] ${active ? 'text-cyan-300 font-bold' : 'text-slate-400 group-hover:text-white'}">${c.total}</span>
+            <div class="w-full h-20 flex items-end rounded-lg bg-white/[0.03] border ${active ? 'border-cyan-400/60 bg-cyan-400/10' : 'border-white/5 group-hover:border-white/20'} p-0.5 overflow-hidden">
+              <div class="velocity-bar w-full rounded-md" style="height:${heightPct}%; background:${active ? 'linear-gradient(180deg, #00F0FF, #A78BFA)' : 'linear-gradient(180deg, rgba(var(--aura-1-rgb), 0.78), rgba(var(--aura-2-rgb), 0.55))'};"></div>
+            </div>
+            <span class="font-mono text-[10px] ${active ? 'text-cyan-300 font-semibold' : 'text-slate-500 group-hover:text-slate-300'}">${monthShort(k)}</span>
+            <span class="font-mono text-[9px] text-slate-600 -mt-1">${k.slice(2, 4)}</span>
+          </button>
+        `;
+      }).join('');
+
+      chart.querySelectorAll('.month-bar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.month;
+          state.selectedMonth = state.selectedMonth === m ? null : m;
+          renderTimelineSection();
+        });
+      });
+
+      const pill = document.getElementById('velocity-selected-pill');
+      const clearBtn = document.getElementById('clear-month-btn');
+      if (state.selectedMonth) {
+        pill.textContent = `Filtered: ${monthLabel(state.selectedMonth)}`;
+        pill.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+
+      // Recent push events strip (deduplicated slightly for clean display)
+      const strip = document.getElementById('recent-events-strip');
+      const events = (state.events || []).slice(0, 14);
+      document.getElementById('events-summary-label').textContent = events.length
+        ? `${events.length} latest events (${state.syncSource.toUpperCase()})`
+        : 'No recent public events';
+
+      if (!events.length) {
+        strip.innerHTML = '<span class="text-xs font-mono text-slate-500">No recent public events available for this account.</span>';
+      } else {
+        strip.innerHTML = events.map(ev => {
+          const fullRepo = ev.repo?.name || '';
+          const shortRepo = fullRepo.split('/')[1] || fullRepo;
+          const isCreate = ev.type === 'CreateEvent';
+          const dotColor = isCreate ? 'bg-cyan-400' : 'bg-emerald-400';
+          const verb = isCreate ? 'Created' : ev.type === 'PushEvent' ? 'Pushed' : ev.type.replace('Event', '');
+          return `
+            <a href="https://github.com/${escapeHtml(fullRepo)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/35 text-xs font-mono transition-all">
+              <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+              <span class="text-slate-400">${escapeHtml(verb)}</span>
+              <span class="text-white font-medium">${escapeHtml(shortRepo)}</span>
+              <span class="text-slate-500 text-[10px]">${formatDate(ev.created_at, { month: 'short', day: 'numeric' })}</span>
+            </a>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderEraStrip() {
+      const strip = document.getElementById('era-strip');
+      const isJaniish = state.username.toLowerCase() === DEFAULT_GITHUB_USER.toLowerCase();
+      if (!isJaniish) {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+
+      const eras = [
+        { month: '2025-12', label: 'Dec 2025', title: 'First Web & Portfolio', accent: 'text-emerald-300 border-emerald-400/25' },
+        { month: '2026-01', label: 'Jan–Mar 2026', title: 'Java, Books & MERN', accent: 'text-cyan-300 border-cyan-400/25' },
+        { month: '2026-06', label: 'Apr–Jun 2026', title: 'Code Panda & Express', accent: 'text-violet-300 border-violet-400/25' },
+        { month: '2026-08', label: 'Jul–Aug 2026', title: 'IBM, RentFlow & CTI', accent: 'text-amber-300 border-amber-400/25' },
+        { month: '2026-09', label: 'Sep 2026', title: 'SIH 2026 & NeerVazhi', accent: 'text-violet-300 border-violet-400/25' },
+        { month: '2026-12', label: 'Oct–Dec 2026', title: 'BeaconDNS & AegisSec', accent: 'text-cyan-300 border-cyan-400/25' }
+      ];
+
+      strip.innerHTML = eras.map(e => {
+        const active = state.selectedMonth === e.month;
+        return `
+          <button type="button" data-era-month="${e.month}" class="era-jump-btn text-left p-3 rounded-xl border ${active ? 'bg-cyan-400/15 border-cyan-400/50' : 'bg-white/[0.03] hover:bg-white/[0.07] ' + e.accent} transition-all">
+            <div class="font-mono text-[10px] ${active ? 'text-cyan-200' : 'text-slate-400'}">${e.label}</div>
+            <div class="text-xs font-bold text-white mt-0.5 truncate">${e.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      strip.querySelectorAll('.era-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.eraMonth;
+          state.selectedMonth = state.selectedMonth === m ? null : m;
+          renderTimelineSection();
+        });
+      });
+    }
+
+    function renderTimelineNodeHTML(item) {
+      const dotStyles = item.type === 'milestone'
+        ? 'bg-amber-400 shadow-[0_0_16px_#FF8A00]'
+        : item.type === 'updated'
+          ? 'bg-violet-400 shadow-[0_0_16px_#A78BFA]'
+          : 'bg-cyan-400 shadow-[0_0_16px_#00F0FF]';
+
+      const pillStyles = item.type === 'milestone'
+        ? 'bg-amber-400/10 border-amber-400/30 text-amber-300'
+        : item.type === 'updated'
+          ? 'bg-violet-400/10 border-violet-400/30 text-violet-300'
+          : 'bg-cyan-400/10 border-cyan-400/30 text-cyan-300';
+
+      return `
+        <div class="relative group">
+          <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-3.5 h-3.5 rounded-full ${dotStyles} ring-4 ring-[#05060A]"></span>
+          <div class="aura-card track-cursor p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg border ${pillStyles}">${formatDate(item.date)}</span>
+                ${item.language ? `
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300">
+                    <span class="w-2 h-2 rounded-full" style="background:${item.langColor}"></span>
+                    ${escapeHtml(item.language)}
+                  </span>
+                ` : ''}
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">${escapeHtml(item.subtitle)}</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <h4 class="text-base sm:text-lg font-bold text-white leading-snug">
+                  ${escapeHtml(item.title)}
+                  ${item.repoName && item.title !== item.repoName ? `<span class="font-mono text-xs font-normal text-slate-500 ml-1.5">(${escapeHtml(item.repoName)})</span>` : ''}
+                </h4>
+                <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(item.description)}</p>
+              </div>
+
+              ${(item.url || item.homepage) ? `
+                <div class="flex items-center gap-2 shrink-0 pt-0.5">
+                  ${item.homepage ? `
+                    <a href="${escapeHtml(item.homepage)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-400/10 hover:bg-emerald-400/20 border border-emerald-400/30 text-[11px] font-mono text-emerald-300 transition-colors">
+                      <span>Live</span><span>↗</span>
+                    </a>
+                  ` : ''}
+                  ${item.url ? `
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] font-mono text-slate-200 transition-colors">
+                      <span>Repo</span><span>↗</span>
+                    </a>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              ${(item.badges || []).map(b => `<span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[10px] text-slate-300">${escapeHtml(b)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimelineSection() {
+      const allItems = buildTimelineItems();
+      renderVelocityAndEvents(allItems);
+      renderEraStrip();
+
+      document.getElementById('tl-count-all').textContent = allItems.length;
+
+      let filtered = allItems;
+      if (state.tlFilter !== 'all') {
+        filtered = filtered.filter(i => i.type === state.tlFilter);
+      }
+      if (state.selectedMonth) {
+        filtered = filtered.filter(i => i.month === state.selectedMonth);
+      }
+
+      filtered.sort((a, b) => {
+        const diff = new Date(b.date) - new Date(a.date);
+        return state.tlSort === 'desc' ? diff : -diff;
+      });
+
+      const listEl = document.getElementById('github-timeline-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="aura-card p-8 text-center">
+            <p class="font-mono text-sm text-slate-300 mb-2">No timeline entries match this filter.</p>
+            <button type="button" onclick="resetTimelineFilters()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-mono text-cyan-300">Reset Timeline Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.tlGrouped) {
+        listEl.innerHTML = filtered.map(renderTimelineNodeHTML).join('');
+      } else {
+        const groups = [];
+        let currentKey = null;
+        filtered.forEach(item => {
+          if (item.month !== currentKey) {
+            currentKey = item.month;
+            groups.push({ month: currentKey, items: [] });
+          }
+          groups[groups.length - 1].items.push(item);
+        });
+
+        listEl.innerHTML = groups.map(g => `
+          <div class="space-y-4">
+            <div class="relative flex items-center gap-3 pt-2">
+              <span class="absolute -left-[21px] sm:-left-[33px] w-3 h-3 rounded-full bg-white/25 ring-4 ring-[#05060A]"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-cyan-300 bg-[#0A0E19]/90 border border-cyan-400/25 px-3 py-1 rounded-full">
+                ${monthLabel(g.month)}
+              </span>
+              <span class="h-px flex-1 bg-white/10"></span>
+              <span class="font-mono text-[11px] text-slate-500">${g.items.length} event${g.items.length === 1 ? '' : 's'}</span>
+            </div>
+            <div class="space-y-4">
+              ${g.items.map(renderTimelineNodeHTML).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function resetTimelineFilters() {
+      state.selectedMonth = null;
+      state.tlFilter = 'all';
+      document.querySelectorAll('.tl-filter-btn').forEach(b => {
+        const isAll = b.dataset.tlFilter === 'all';
+        b.classList.toggle('bg-white/15', isAll);
+        b.classList.toggle('text-white', isAll);
+        b.classList.toggle('text-slate-400', !isAll);
+      });
+      renderTimelineSection();
+    }
+
+    /* ------------------------------------------------------------
+       8. FLAGSHIP BUILDS & ALL GITHUB REPOS EXPLORER
+       ------------------------------------------------------------ */
+    function getProjectDiagramSVG(id, accent) {
+      const colorMap = { cyan: '#00F0FF', amber: '#FF8A00', violet: '#A78BFA', emerald: '#34D399' };
+      const c = colorMap[accent] || '#00F0FF';
+      return `
+        <svg viewBox="0 0 320 100" class="w-full h-24 rounded-xl bg-black/40 border border-white/10 mb-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g-${escapeHtml(id)}" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="${c}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${c}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="100" fill="url(#g-${escapeHtml(id)})" />
+          <path d="M24 50 H108 M212 50 H296" stroke="${c}" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <rect x="20" y="33" width="64" height="34" rx="8" fill="#0B0E18" stroke="rgba(255,255,255,0.16)" />
+          <rect x="112" y="25" width="96" height="50" rx="10" fill="#0E1322" stroke="${c}" stroke-opacity="0.7" stroke-width="1.5" />
+          <rect x="236" y="33" width="64" height="34" rx="8" fill="#0B0E18" stroke="rgba(255,255,255,0.16)" />
+          <circle cx="160" cy="50" r="9" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5" />
+          <circle cx="160" cy="50" r="3" fill="${c}" />
+          <circle cx="52" cy="50" r="4" fill="rgba(255,255,255,0.35)" />
+          <circle cx="268" cy="50" r="4" fill="rgba(255,255,255,0.35)" />
+        </svg>
+      `;
+    }
+
+    function renderRepoLanguageChips() {
+      const container = document.getElementById('repo-lang-filters');
+      const stats = computeLanguageStats(state.repos);
+      const chips = [{ lang: 'all', label: `All (${state.repos.length})`, color: null }, ...stats.map(s => ({ lang: s.lang, label: `${s.lang} (${s.count})`, color: s.color }))];
+      container.innerHTML = chips.map(c => {
+        const active = state.repoLang === c.lang;
+        return `
+          <button type="button" data-repo-lang="${escapeHtml(c.lang)}" class="repo-lang-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-[11px] font-mono transition-all ${active ? 'bg-cyan-400/15 border-cyan-400/40 text-cyan-200' : 'bg-white/[0.04] border-white/10 text-slate-400 hover:text-white'}">
+            ${c.color ? `<span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>` : ''}
+            <span>${escapeHtml(c.label)}</span>
+          </button>
+        `;
+      }).join('');
+      container.querySelectorAll('.repo-lang-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.repoLang = btn.dataset.repoLang;
+          renderRepoLanguageChips();
+          renderProjectsGrid();
+        });
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projects-grid');
+
+      if (state.projMode === 'flagships') {
+        const filtered = state.flagshipFilter === 'all'
+          ? FLAGSHIP_PROJECTS
+          : FLAGSHIP_PROJECTS.filter(p => p.category === state.flagshipFilter);
+
+        grid.innerHTML = filtered.map(p => {
+          const matchedRepo = p.repoName ? state.repos.find(r => r.name.toLowerCase() === p.repoName.toLowerCase()) : null;
+          const badgeStyles = {
+            cyan: 'bg-cyan-400/10 border-cyan-400/30 text-cyan-300',
+            amber: 'bg-amber-400/10 border-amber-400/30 text-amber-300',
+            violet: 'bg-violet-400/10 border-violet-400/30 text-violet-300'
+          }[p.accent];
+
+          return `
+            <article class="aura-card track-cursor p-5 flex flex-col justify-between group">
+              <div>
+                ${getProjectDiagramSVG(p.id, p.accent)}
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${badgeStyles}">${escapeHtml(p.categoryLabel)}</span>
+                  ${matchedRepo ? `<span class="font-mono text-[10px] text-emerald-300">● ${formatDate(matchedRepo.pushed_at, { month: 'short', year: 'numeric' })}</span>` : `<span class="font-mono text-[10px] text-slate-500">Featured</span>`}
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-200 transition-colors">${escapeHtml(p.title)}</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-4">${escapeHtml(p.summary)}</p>
+              </div>
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${p.tech.map(t => `<span class="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-300">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" data-project-id="${escapeHtml(p.id)}" class="inspect-project-btn flex-1 py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-white/25 text-xs font-semibold text-white flex items-center justify-between transition-all">
+                    <span>Architecture</span>
+                    <span class="font-mono text-cyan-300 group-hover:translate-x-0.5 transition-transform">→</span>
+                  </button>
+                  ${matchedRepo ? `
+                    <a href="${escapeHtml(matchedRepo.html_url)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/35 text-xs font-mono text-slate-200 hover:text-cyan-200 transition-all" title="Open GitHub Repository">
+                      Code ↗
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.inspect-project-btn').forEach(btn => {
+          btn.addEventListener('click', () => openFlagshipModal(btn.dataset.projectId));
+        });
+        return;
+      }
+
+      // ALL GITHUB REPOS MODE
+      const q = state.repoSearch.trim().toLowerCase();
+      let list = state.repos.filter(r => {
+        const info = getRepoDisplayInfo(r);
+        const langMatch = state.repoLang === 'all' || (r.language || 'Other') === state.repoLang;
+        const searchMatch = !q ||
+          r.name.toLowerCase().includes(q) ||
+          info.title.toLowerCase().includes(q) ||
+          info.summary.toLowerCase().includes(q) ||
+          (r.language || '').toLowerCase().includes(q);
+        return langMatch && searchMatch;
+      });
+
+      list.sort((a, b) => {
+        if (state.repoSort === 'name') return a.name.localeCompare(b.name);
+        if (state.repoSort === 'created') return new Date(b.created_at) - new Date(a.created_at);
+        if (state.repoSort === 'stars') return (b.stargazers_count || 0) - (a.stargazers_count || 0);
+        return new Date(b.pushed_at || b.created_at) - new Date(a.pushed_at || a.created_at);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full aura-card p-10 text-center font-mono text-sm text-slate-400">No repositories match "${escapeHtml(q)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const info = getRepoDisplayInfo(r);
+        const lang = r.language || 'Other';
+        const color = LANG_COLORS[lang] || LANG_COLORS.Other;
+        return `
+          <article class="aura-card track-cursor p-5 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-slate-200">
+                  <span class="w-2 h-2 rounded-full" style="background:${color}"></span>
+                  ${escapeHtml(lang)}
+                </span>
+                <span class="font-mono text-[10px] text-slate-500">Pushed ${formatDate(r.pushed_at || r.created_at, { month: 'short', day: 'numeric', year: '2-digit' })}</span>
+              </div>
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-cyan-200 transition-colors break-words">${escapeHtml(info.title)}</h3>
+              ${info.title !== r.name ? `<p class="font-mono text-[11px] text-slate-500 mb-2">${escapeHtml(r.name)}</p>` : ''}
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">${escapeHtml(info.summary)}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono text-[10px] text-slate-500">
+                <span>Created ${formatDate(r.created_at, { month: 'short', year: '2-digit' })}</span>
+                ${r.stargazers_count ? `<span class="text-amber-300">★ ${r.stargazers_count}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-repo-name="${escapeHtml(r.name)}" class="inspect-repo-btn px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[11px] font-mono text-slate-200 transition-colors">
+                  README
+                </button>
+                ${r.homepage ? `<a href="${escapeHtml(r.homepage)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-400/10 hover:bg-emerald-400/20 border border-emerald-400/30 text-[11px] font-mono text-emerald-300">Live ↗</a>` : ''}
+                <a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/30 text-[11px] font-mono text-cyan-200">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.inspect-repo-btn').forEach(btn => {
+        btn.addEventListener('click', () => openRepoModal(btn.dataset.repoName));
+      });
+    }
+
+    function openFlagshipModal(id) {
+      const p = FLAGSHIP_PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      const matchedRepo = p.repoName ? state.repos.find(r => r.name.toLowerCase() === p.repoName.toLowerCase()) : null;
+
+      document.getElementById('modal-badge').textContent = p.categoryLabel;
+      document.getElementById('modal-subtitle').textContent = matchedRepo ? `GITHUB // ${matchedRepo.name}` : 'ARCHITECTURE BRIEF';
+      document.getElementById('project-modal-body').innerHTML = `
+        <div>
+          <h3 class="text-2xl font-extrabold text-white mb-2">${escapeHtml(p.title)}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+        </div>
+        ${getProjectDiagramSVG(p.id, p.accent)}
+        ${matchedRepo ? `
+          <div class="grid grid-cols-3 gap-3 text-xs font-mono">
+            <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+              <div class="text-slate-500 text-[10px]">CREATED</div>
+              <div class="text-white mt-0.5">${formatDate(matchedRepo.created_at)}</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+              <div class="text-slate-500 text-[10px]">LAST PUSH</div>
+              <div class="text-emerald-300 mt-0.5">${formatDate(matchedRepo.pushed_at)}</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+              <div class="text-slate-500 text-[10px]">LANGUAGE</div>
+              <div class="text-cyan-300 mt-0.5">${escapeHtml(matchedRepo.language || 'Mixed')}</div>
+            </div>
+          </div>
+        ` : ''}
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-300 mb-3">Key Architecture &amp; Engineering Highlights</h4>
+          <ul class="space-y-2.5">
+            ${p.architecture.map(line => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                <span>${escapeHtml(line)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2.5">Tech Stack</h4>
+          <div class="flex flex-wrap gap-2">
+            ${p.tech.map(t => `<span class="px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-mono text-xs text-slate-200">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <a href="${escapeHtml(matchedRepo ? matchedRepo.html_url : state.profile.html_url || 'https://github.com/' + state.username)}" target="_blank" rel="noopener noreferrer" class="aura-btn track-cursor inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white">
+              <span>${matchedRepo ? 'View Repository' : 'View GitHub Profile'}</span><span>↗</span>
+            </a>
+            ${matchedRepo?.homepage ? `<a href="${escapeHtml(matchedRepo.homepage)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400/15 border border-emerald-400/35 text-xs font-semibold text-emerald-200">Live Demo ↗</a>` : ''}
+          </div>
+          <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/12 text-xs text-slate-300">Close</button>
+        </div>
+      `;
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    async function openRepoModal(repoName) {
+      const repo = state.repos.find(r => r.name === repoName);
+      if (!repo) return;
+      const info = getRepoDisplayInfo(repo);
+      const body = document.getElementById('project-modal-body');
+
+      document.getElementById('modal-badge').textContent = repo.language || 'Repository';
+      document.getElementById('modal-subtitle').textContent = `LIVE README // ${repo.name}`;
+      body.innerHTML = `
+        <div>
+          <h3 class="text-2xl font-extrabold text-white mb-1">${escapeHtml(info.title)}</h3>
+          <p class="font-mono text-xs text-slate-500 mb-3">${escapeHtml(state.username)}/${escapeHtml(repo.name)}</p>
+          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(info.summary)}</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3"><div class="text-slate-500 text-[10px]">CREATED</div><div class="text-white mt-0.5">${formatDate(repo.created_at)}</div></div>
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3"><div class="text-slate-500 text-[10px]">LAST PUSH</div><div class="text-emerald-300 mt-0.5">${formatDate(repo.pushed_at)}</div></div>
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3"><div class="text-slate-500 text-[10px]">STARS</div><div class="text-amber-300 mt-0.5">★ ${repo.stargazers_count || 0}</div></div>
+          <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3"><div class="text-slate-500 text-[10px]">FORKS</div><div class="text-cyan-300 mt-0.5">${repo.forks_count || 0}</div></div>
+        </div>
+        <div class="rounded-xl bg-black/45 border border-white/10 p-4">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-300 mb-2">README Preview</div>
+          <pre id="readme-preview-box" class="font-mono text-xs text-slate-300 whitespace-pre-wrap break-words max-h-60 overflow-y-auto leading-relaxed">Fetching README from GitHub...</pre>
+        </div>
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="aura-btn track-cursor inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white">Open on GitHub ↗</a>
+            ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400/15 border border-emerald-400/35 text-xs font-semibold text-emerald-200">Live Site ↗</a>` : ''}
+          </div>
+          <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/12 text-xs text-slate-300">Close</button>
+        </div>
+      `;
+      document.getElementById('project-modal').classList.remove('hidden');
+
+      const previewEl = document.getElementById('readme-preview-box');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(state.username)}/${encodeURIComponent(repo.name)}/readme`, {
+          headers: { Accept: 'application/vnd.github.v3+json' }
+        });
+        if (!res.ok) throw new Error('No README found in this repository.');
+        const json = await res.json();
+        const b64 = (json.content || '').replace(/\s/g, '');
+        const binary = atob(b64);
+        const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+        const decoded = new TextDecoder('utf-8').decode(bytes);
+        previewEl.textContent = decoded.slice(0, 1800) + (decoded.length > 1800 ? '\n\n… (open on GitHub to read full README)' : '');
+      } catch (err) {
+        previewEl.textContent = err.message;
+      }
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    function renderAllGitHubViews() {
+      renderHeroAndTelemetry();
+      renderTimelineSection();
+      renderRepoLanguageChips();
+      renderProjectsGrid();
+    }
+
+    /* ------------------------------------------------------------
+       9. LIVE AURA CANVAS ENGINE
+       ------------------------------------------------------------ */
+    const AURA_PALETTES = {
+      balanced: [
+        { r: 0, g: 240, b: 255, radius: 0.42 },
+        { r: 255, g: 138, b: 0, radius: 0.38 },
+        { r: 167, g: 139, b: 250, radius: 0.36 }
+      ],
+      cyan: [
+        { r: 0, g: 240, b: 255, radius: 0.46 },
+        { r: 56, g: 189, b: 248, radius: 0.40 },
+        { r: 129, g: 140, b: 248, radius: 0.34 }
+      ],
+      forge: [
+        { r: 255, g: 138, b: 0, radius: 0.44 },
+        { r: 167, g: 139, b: 250, radius: 0.40 },
+        { r: 244, g: 63, b: 94, radius: 0.34 }
+      ]
+    };
+
+    const canvas = document.getElementById('aura-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    const pointer = { x: 0.5, y: 0.35, targetX: 0.5, targetY: 0.35 };
+    const orbs = [
+      { x: 0.25, y: 0.22, phase: 0, colorIdx: 0 },
+      { x: 0.78, y: 0.30, phase: 2.1, colorIdx: 1 },
+      { x: 0.52, y: 0.72, phase: 4.2, colorIdx: 2 }
+    ];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function animateAura(time) {
+      const t = time * 0.00045;
+      pointer.x += (pointer.targetX - pointer.x) * 0.04;
+      pointer.y += (pointer.targetY - pointer.y) * 0.04;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'screen';
+
+      const palette = AURA_PALETTES[state.currentAuraMode];
+      const baseDim = Math.max(width, height);
+
+      orbs.forEach((orb, idx) => {
+        const driftX = Math.sin(t + orb.phase) * 0.08;
+        const driftY = Math.cos(t * 0.85 + orb.phase) * 0.07;
+        const pullX = (pointer.x - orb.x) * (0.14 - idx * 0.02);
+        const pullY = (pointer.y - orb.y) * (0.14 - idx * 0.02);
+
+        const cx = (orb.x + driftX + pullX) * width;
+        const cy = (orb.y + driftY + pullY) * height;
+        const c = palette[orb.colorIdx];
+        const r = baseDim * c.radius;
+
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, 0.22)`);
+        grad.addColorStop(0.45, `rgba(${c.r}, ${c.g}, ${c.b}, 0.09)`);
+        grad.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(animateAura);
+    }
+
+    function setAuraMode(mode) {
+      if (!AURA_PALETTES[mode]) return;
+      state.currentAuraMode = mode;
+      if (mode === 'balanced') document.documentElement.removeAttribute('data-aura');
+      else document.documentElement.setAttribute('data-aura', mode);
+
+      document.querySelectorAll('.aura-mode-btn').forEach(btn => {
+        const active = btn.dataset.auraBtn === mode;
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      pointer.targetX = e.clientX / window.innerWidth;
+      pointer.targetY = e.clientY / window.innerHeight;
+      document.querySelectorAll('.track-cursor').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    /* ------------------------------------------------------------
+       10. INTERACTIVE TERMINAL
+       ------------------------------------------------------------ */
+    const TERMINAL_COMMANDS = {
+      help: () => [
+        '<span class="text-cyan-300">Available commands:</span>',
+        '  <span class="text-white">github</span>    — Live connected GitHub profile &amp; language breakdown',
+        '  <span class="text-white">latest</span>    — Most recently pushed repositories',
+        '  <span class="text-white">timeline</span>  — Summarized GitHub build timeline',
+        '  <span class="text-white">repos</span>     — Top public repositories list',
+        '  <span class="text-white">whoami</span>    — Identity, academics &amp; location',
+        '  <span class="text-white">skills</span>    — Security, Full-Stack, 3D/AR &amp; Hardware stack',
+        '  <span class="text-white">aura</span>      — Cycle live Soul Aura mood',
+        '  <span class="text-white">goals</span>     — GATE CSE &amp; creator roadmap',
+        '  <span class="text-white">clear</span>     — Clear terminal output'
+      ],
+      github: () => {
+        const stats = computeLanguageStats(state.repos).slice(0, 5).map(s => `${s.lang} (${s.count})`).join(', ');
+        return [
+          `<span class="text-cyan-300">USER:</span> @${escapeHtml(state.profile.login || state.username)} [${state.syncSource.toUpperCase()}]`,
+          `<span class="text-emerald-300">REPOS:</span> ${state.repos.length} public repositories`,
+          `<span class="text-amber-300">LANGUAGES:</span> ${escapeHtml(stats)}`,
+          `<span class="text-violet-300">ACTIVE SINCE:</span> ${formatDate(state.profile.created_at)}`
+        ];
+      },
+      latest: () => state.repos.slice(0, 5).map((r, i) =>
+        `${i + 1}. <span class="text-emerald-300">${escapeHtml(r.name)}</span> (${escapeHtml(r.language || 'Code')}) — pushed ${formatDate(r.pushed_at || r.created_at)}`
+      ),
+      timeline: () => [
+        '<span class="text-emerald-300">Oct–Dec 2025:</span> Joined GitHub • B.E. CSBS • My-First-own-Website &amp; Portfolio',
+        '<span class="text-cyan-300">Jan–Mar 2026:</span> JavaWebsite, My-Books, malevolent-shrine-enter, MERN27',
+        '<span class="text-violet-300">Apr–Jul 2026:</span> code_panda (live), Express_final, Lab_Manual, LeetCode DSA streak',
+        '<span class="text-amber-300">Aug 2026:</span> IBM SkillsBuild • RentFlow (Home_Rent) • AI-Shield • shadow-intel',
+        '<span class="text-violet-300">Sep 2026:</span> NeerVazhi AWS • SIH 2026 (LunarSync-AI &amp; MineWatch)',
+        '<span class="text-cyan-300">Oct–Dec 2026:</span> 2nd-year-portfolio • ChronoCourier • AWS-1 • AegisSec • <span class="text-emerald-300">BeaconDNS</span>'
+      ],
+      repos: () => state.repos.slice(0, 8).map((r, i) => {
+        const info = getRepoDisplayInfo(r);
+        return `${i + 1}. <span class="text-cyan-300">${escapeHtml(r.name)}</span> — ${escapeHtml(info.summary.slice(0, 68))}…`;
+      }),
+      whoami: () => [
+        '<span class="text-emerald-300">Janiish R</span> (<span class="text-cyan-300">PHANTOM-JAMME</span>)',
+        'Full-Stack Software Engineer, Security/Systems &amp; 3D/AR Developer.',
+        'B.E. CSBS @ Dhaanish Ahmed College of Engineering (Anna University, 8.5 CGPA, Class of 2029).'
+      ],
+      skills: () => [
+        '<span class="text-cyan-300">Security &amp; Systems:</span> Go, Rust, Python (FastAPI), Kali Linux, picoCTF, SQLite WAL, AWS S3 Auto-Remediation',
+        '<span class="text-violet-300">Full-Stack SaaS:</span> Next.js, React (Vite), TypeScript, Tailwind, Node/Express, Spring Boot, Prisma, Neon PostgreSQL',
+        '<span class="text-amber-300">3D, AR &amp; AI:</span> Unity 6 (C#), Three.js, 8th Wall WebAR, Blender, MCP Servers, GLiNER',
+        '<span class="text-emerald-300">Hardware &amp; Mobile:</span> ESP32-S3, Arduino, Kotlin (Android)'
+      ],
+      aura: () => {
+        const order = ['balanced', 'cyan', 'forge'];
+        const next = order[(order.indexOf(state.currentAuraMode) + 1) % order.length];
+        setAuraMode(next);
+        return [`Switched Soul Aura mode to <span class="text-amber-300 font-semibold">${next.toUpperCase()}</span>.`];
+      },
+      goals: () => [
+        '<span class="text-emerald-300">ACADEMIC MISSION:</span> Crack GATE CSE 2028/2029 (PW Nirmaan) targeting Intelligence Bureau Cybersecurity.',
+        '<span class="text-amber-300">CREATIVE &amp; BUILD TRACK:</span> Growing "Quick What If - Panda" &amp; shipping Go/Rust security, SaaS, and WebAR builds.'
+      ]
+    };
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      const output = document.getElementById('terminal-output');
+      if (!cmd) return;
+
+      if (cmd === 'clear') {
+        output.innerHTML = '<div class="text-slate-400"><span class="text-cyan-400">➜</span> Terminal cleared. Type <span class="text-cyan-300">help</span> for commands.</div>';
+        return;
+      }
+
+      const cmdLine = document.createElement('div');
+      cmdLine.innerHTML = `<span class="text-cyan-400">❯</span> <span class="text-white">${escapeHtml(cmd)}</span>`;
+      output.appendChild(cmdLine);
+
+      const resBlock = document.createElement('div');
+      resBlock.className = 'pl-4 border-l border-white/15 space-y-1 text-slate-300';
+      if (TERMINAL_COMMANDS[cmd]) {
+        resBlock.innerHTML = TERMINAL_COMMANDS[cmd]().map(line => `<div>${line}</div>`).join('');
+      } else {
+        resBlock.innerHTML = `<div class="text-rose-400">Command not found: ${escapeHtml(cmd)}. Type <span class="text-cyan-300">help</span>.</div>`;
+      }
+      output.appendChild(resBlock);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    /* ------------------------------------------------------------
+       11. COMMAND PALETTE (Cmd+K / Ctrl+K)
+       ------------------------------------------------------------ */
+    const CMDK_ITEMS = [
+      { label: 'Sync GitHub Live Now', hint: 'API', action: () => { scrollToSection('#timeline'); syncGitHub(state.username, true); } },
+      { label: 'Navigate: GitHub Timeline', hint: '#timeline', action: () => scrollToSection('#timeline') },
+      { label: 'Explore: All GitHub Repos', hint: 'Repos', action: () => { switchProjectMode('all'); scrollToSection('#projects'); } },
+      { label: 'Navigate: Flagship Builds', hint: '#projects', action: () => { switchProjectMode('flagships'); scrollToSection('#projects'); } },
+      { label: 'Navigate: Capabilities & Stack', hint: '#stack', action: () => scrollToSection('#stack') },
+      { label: 'Navigate: Contact & Footer', hint: '#contact', action: () => scrollToSection('#contact') },
+      { label: 'Terminal: Run "github"', hint: 'terminal.sh', action: () => { focusTerminal(); runTerminalCommand('github'); } },
+      { label: 'Aura Mode: Balanced', hint: 'Aura', action: () => { setAuraMode('balanced'); showToast('Aura Mode: Balanced'); } },
+      { label: 'Aura Mode: Cyan Core', hint: 'Aura', action: () => { setAuraMode('cyan'); showToast('Aura Mode: Cyan Core'); } },
+      { label: 'Aura Mode: Creative Forge', hint: 'Aura', action: () => { setAuraMode('forge'); showToast('Aura Mode: Creative Forge'); } },
+      { label: 'Copy Email: jammerag@gmail.com', hint: 'Clipboard', action: () => copyEmail() },
+      { label: 'Open GitHub Profile', hint: 'External', action: () => window.open(`https://github.com/${state.username}`, '_blank', 'noopener,noreferrer') }
+    ];
+
+    let cmdkActiveIndex = 0;
+    let cmdkFiltered = [...CMDK_ITEMS];
+
+    function openCmdK() {
+      const modal = document.getElementById('cmdk-modal');
+      const input = document.getElementById('cmdk-input');
+      modal.classList.remove('hidden');
+      input.value = '';
+      cmdkActiveIndex = 0;
+      renderCmdKList('');
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeCmdK() {
+      document.getElementById('cmdk-modal').classList.add('hidden');
+    }
+
+    function renderCmdKList(query) {
+      const q = query.trim().toLowerCase();
+      cmdkFiltered = CMDK_ITEMS.filter(item => item.label.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
+      if (cmdkActiveIndex >= cmdkFiltered.length) cmdkActiveIndex = 0;
+
+      const list = document.getElementById('cmdk-list');
+      if (!cmdkFiltered.length) {
+        list.innerHTML = '<div class="p-4 text-center text-xs font-mono text-slate-500">No matching commands.</div>';
+        return;
+      }
+
+      list.innerHTML = cmdkFiltered.map((item, idx) => `
+        <button type="button" data-idx="${idx}" class="cmdk-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm transition-colors ${idx === cmdkActiveIndex ? 'bg-cyan-400/15 text-white border border-cyan-400/30' : 'text-slate-300 hover:bg-white/[0.06] border border-transparent'}">
+          <span>${escapeHtml(item.label)}</span>
+          <span class="font-mono text-[11px] text-slate-400">${escapeHtml(item.hint)}</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.cmdk-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = cmdkFiltered[Number(btn.dataset.idx)];
+          if (item) {
+            closeCmdK();
+            item.action();
+          }
+        });
+      });
+    }
+
+    function switchProjectMode(mode) {
+      state.projMode = mode;
+      const btnFlag = document.getElementById('proj-mode-flagships');
+      const btnAll = document.getElementById('proj-mode-all');
+      const ctrlFlag = document.getElementById('flagship-controls');
+      const ctrlAll = document.getElementById('all-repos-controls');
+
+      if (mode === 'flagships') {
+        btnFlag.classList.add('bg-white/15', 'text-white');
+        btnFlag.classList.remove('text-slate-400');
+        btnAll.classList.remove('bg-white/15', 'text-white');
+        btnAll.classList.add('text-slate-400');
+        ctrlFlag.classList.remove('hidden');
+        ctrlAll.classList.add('hidden');
+      } else {
+        btnAll.classList.add('bg-white/15', 'text-white');
+        btnAll.classList.remove('text-slate-400');
+        btnFlag.classList.remove('bg-white/15', 'text-white');
+        btnFlag.classList.add('text-slate-400');
+        ctrlAll.classList.remove('hidden');
+        ctrlFlag.classList.add('hidden');
+      }
+      renderProjectsGrid();
+    }
+
+    function scrollToSection(selector) {
+      const el = document.querySelector(selector);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function focusTerminal() {
+      document.getElementById('tab-terminal').click();
+      document.getElementById('terminal-showcase').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => document.getElementById('terminal-input').focus(), 350);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'jammerag@gmail.com';
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Copied jammerag@gmail.com!')).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied jammerag@gmail.com!');
+      } catch (_) {
+        showToast('Email: jammerag@gmail.com');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ------------------------------------------------------------
+       12. INITIALIZATION
+       ------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Canvas
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(animateAura);
+
+      // Render immediately with verified snapshot, then auto-sync live from GitHub
+      renderAllGitHubViews();
+      syncGitHub(DEFAULT_GITHUB_USER, false);
+
+      // GitHub Sync Controls
+      document.getElementById('gh-sync-btn').addEventListener('click', () => {
+        const val = document.getElementById('gh-username-input').value.trim();
+        syncGitHub(val || DEFAULT_GITHUB_USER, true);
+      });
+      document.getElementById('gh-username-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          syncGitHub(e.target.value.trim() || DEFAULT_GITHUB_USER, true);
+        }
+      });
+
+      // Timeline Controls
+      document.getElementById('clear-month-btn').addEventListener('click', () => {
+        state.selectedMonth = null;
+        renderTimelineSection();
+      });
+      document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tlFilter = btn.dataset.tlFilter;
+          document.querySelectorAll('.tl-filter-btn').forEach(b => {
+            b.classList.remove('bg-white/15', 'text-white');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('bg-white/15', 'text-white');
+          btn.classList.remove('text-slate-400');
+          renderTimelineSection();
+        });
+      });
+      document.getElementById('tl-sort-btn').addEventListener('click', (e) => {
+        state.tlSort = state.tlSort === 'desc' ? 'asc' : 'desc';
+        e.currentTarget.textContent = state.tlSort === 'desc' ? 'Newest First ↓' : 'Oldest First ↑';
+        renderTimelineSection();
+      });
+      document.getElementById('tl-layout-btn').addEventListener('click', (e) => {
+        state.tlGrouped = !state.tlGrouped;
+        e.currentTarget.textContent = state.tlGrouped ? 'Grouped View' : 'Flat Feed';
+        renderTimelineSection();
+      });
+
+      // Project Explorer Controls
+      document.getElementById('proj-mode-flagships').addEventListener('click', () => switchProjectMode('flagships'));
+      document.getElementById('proj-mode-all').addEventListener('click', () => switchProjectMode('all'));
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.flagshipFilter = btn.dataset.filter;
+          document.querySelectorAll('.project-filter-btn').forEach(b => {
+            b.classList.remove('bg-white/15', 'text-white');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('bg-white/15', 'text-white');
+          btn.classList.remove('text-slate-400');
+          renderProjectsGrid();
+        });
+      });
+      document.getElementById('repo-search-input').addEventListener('input', (e) => {
+        state.repoSearch = e.target.value;
+        renderProjectsGrid();
+      });
+      document.getElementById('repo-sort-select').addEventListener('change', (e) => {
+        state.repoSort = e.target.value;
+        renderProjectsGrid();
+      });
+
+      // Aura Switcher
+      document.querySelectorAll('.aura-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setAuraMode(btn.dataset.auraBtn);
+          showToast(`Aura Mode: ${btn.textContent.trim()}`);
+        });
+      });
+
+      // Terminal Tabs
+      const tabTerminal = document.getElementById('tab-terminal');
+      const tabTelemetry = document.getElementById('tab-telemetry');
+      const panelTerminal = document.getElementById('panel-terminal');
+      const panelTelemetry = document.getElementById('panel-telemetry');
+
+      tabTerminal.addEventListener('click', () => {
+        tabTerminal.classList.add('bg-white/12', 'text-white');
+        tabTerminal.classList.remove('text-slate-400');
+        tabTelemetry.classList.remove('bg-white/12', 'text-white');
+        tabTelemetry.classList.add('text-slate-400');
+        panelTerminal.classList.remove('hidden');
+        panelTelemetry.classList.add('hidden');
+      });
+
+      tabTelemetry.addEventListener('click', () => {
+        tabTelemetry.classList.add('bg-white/12', 'text-white');
+        tabTelemetry.classList.remove('text-slate-400');
+        tabTerminal.classList.remove('bg-white/12', 'text-white');
+        tabTerminal.classList.add('text-slate-400');
+        panelTelemetry.classList.remove('hidden');
+        panelTerminal.classList.add('hidden');
+      });
+
+      // Terminal Form & Chips
+      document.getElementById('terminal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('terminal-input');
+        runTerminalCommand(input.value);
+        input.value = '';
+      });
+      document.querySelectorAll('.cmd-chip').forEach(chip => {
+        chip.addEventListener('click', () => runTerminalCommand(chip.dataset.cmd));
+      });
+
+      // Command Palette
+      document.getElementById('open-cmdk').addEventListener('click', openCmdK);
+      document.getElementById('close-cmdk').addEventListener('click', closeCmdK);
+      document.getElementById('cmdk-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'cmdk-modal') closeCmdK();
+      });
+      document.getElementById('cmdk-input').addEventListener('input', (e) => {
+        cmdkActiveIndex = 0;
+        renderCmdKList(e.target.value);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const modal = document.getElementById('cmdk-modal');
+          if (modal.classList.contains('hidden')) openCmdK();
+          else closeCmdK();
+        } else if (e.key === 'Escape') {
+          closeCmdK();
+          closeProjectModal();
+        } else if (!document.getElementById('cmdk-modal').classList.contains('hidden')) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdkActiveIndex = (cmdkActiveIndex + 1) % Math.max(cmdkFiltered.length, 1);
+            renderCmdKList(document.getElementById('cmdk-input').value);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdkActiveIndex = (cmdkActiveIndex - 1 + Math.max(cmdkFiltered.length, 1)) % Math.max(cmdkFiltered.length, 1);
+            renderCmdKList(document.getElementById('cmdk-input').value);
+          } else if (e.key === 'Enter' && cmdkFiltered[cmdkActiveIndex]) {
+            e.preventDefault();
+            const item = cmdkFiltered[cmdkActiveIndex];
+            closeCmdK();
+            item.action();
+          }
+        }
+      });
+
+      // Modal Close
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+
+      // Mobile Menu
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Copy Email & Contact Form
+      document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = document.getElementById('contact-status');
+        const name = document.getElementById('contact-name').value.trim();
+        status.textContent = `✓ Transmission received, ${name}. Janiish will reply shortly!`;
+        status.classList.remove('hidden');
+        showToast('Message transmitted successfully!');
+        e.target.reset();
+      });
+
+      // Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
