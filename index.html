@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Janiish R // PHANTOM-JAMME — GitHub-Connected Engineering Portfolio</title>
   <meta name="description" content="Live GitHub-connected portfolio & engineering timeline of Janiish R (PHANTOM-JAMME) — Full-Stack SaaS, Security & Systems (Go/Rust), 3D/AR Developer, B.E. CSBS student, and GATE CSE aspirant." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060A'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300F0FF'/%3E%3Cstop offset='50%25' stop-color='%23FF8A00'/%3E%3Cstop offset='100%25' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8FAFC' font-family='monospace' font-weight='700' font-size='28'%3EJ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phantom-jamme-portfolio.vercel.app/" />
+  <meta property="og:title" content="Janiish R // PHANTOM-JAMME — GitHub-Connected Engineering Portfolio" />
+  <meta property="og:description" content="Live GitHub sync, 365-day contribution heatmap, interactive build timeline, and 28+ projects across Go/Rust security systems, Next.js SaaS, and 3D/WebAR." />
+  <meta property="og:image" content="https://phantom-jamme-portfolio.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Janiish R // PHANTOM-JAMME — Engineering Portfolio" />
+  <meta name="twitter:description" content="Live GitHub-connected portfolio with 365-day heatmap, build timeline, and architecture diagrams." />
+  <meta name="twitter:image" content="https://phantom-jamme-portfolio.vercel.app/og-image.png" />
+  <meta name="theme-color" content="#05060A" />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -306,6 +321,52 @@
     .velocity-bar {
       transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, transform 0.2s ease;
     }
+
+    /* Contribution Heatmap Cells */
+    .contrib-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      transition: transform 0.12s ease, outline-color 0.12s ease;
+    }
+    .contrib-cell:hover {
+      transform: scale(1.3);
+      outline: 1px solid rgba(255, 255, 255, 0.75);
+      z-index: 5;
+      position: relative;
+    }
+
+    /* Printable Resume Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body > *:not(#resume-modal) {
+        display: none !important;
+      }
+      #resume-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+      }
+      #resume-modal > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #resume-sheet {
+        color: #0f172a !important;
+        padding: 0.4in !important;
+      }
+    }
   </style>
 </head>
 <body class="font-sans selection:bg-cyan-400/30 selection:text-cyan-100">
@@ -440,6 +501,10 @@
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
             <span>GitHub</span>
           </a>
+          <button id="hero-resume-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-amber-200 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 backdrop-blur-md transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>Resume / CV</span>
+          </button>
         </div>
       </div>
 
@@ -607,6 +672,31 @@
             <button id="clear-month-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-cyan-200 transition-colors">
               Clear month ×
             </button>
+          </div>
+        </div>
+
+        <!-- 365-Day GitHub Contribution Heatmap -->
+        <div class="pb-5 border-b border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span>365-Day Contribution Heatmap</span>
+                <span id="contrib-total-pill" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-400/15 border border-emerald-400/30 text-emerald-300">409 contributions</span>
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5" id="contrib-stats-line">Hover any day to inspect activity • Synced from GitHub contribution graph</p>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
+              <span>Less</span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-white/[0.06] border border-white/10"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background: rgba(0,240,255,0.28)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background: rgba(0,240,255,0.52)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background: rgba(0,240,255,0.78)"></span>
+              <span class="w-2.5 h-2.5 rounded-sm" style="background: #00F0FF"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto pb-1">
+            <div id="contrib-heatmap" class="inline-flex gap-[3px] min-w-[680px]"></div>
           </div>
         </div>
 
@@ -891,6 +981,11 @@
                 <span>Copy jammerag@gmail.com</span>
               </button>
 
+              <button id="footer-resume-btn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 text-sm font-medium text-amber-200 transition-all">
+                <span>Resume / PDF</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </button>
+
               <a id="footer-github-link" href="https://github.com/Janiish" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-sm font-medium text-slate-200 transition-all">
                 <span>GitHub</span>
                 <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
@@ -920,11 +1015,44 @@
                 <textarea id="contact-message" rows="3" required placeholder="Tell me about your project, product idea, or engineering role..." class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"></textarea>
               </div>
               <button type="submit" class="aura-btn track-cursor w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2">
-                <span>Send Message</span>
+                <span>Send via Email Draft</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               </button>
-              <p id="contact-status" class="hidden text-xs font-mono text-emerald-400 text-center pt-1"></p>
+              <div id="contact-status" class="hidden text-xs font-mono text-emerald-300 text-center pt-1 space-y-2">
+                <p id="contact-status-text"></p>
+                <button id="copy-draft-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-[11px] text-cyan-200 transition-colors">
+                  Copy Formatted Message
+                </button>
+              </div>
             </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credentials & Creator Shelf -->
+      <div class="reveal mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="aura-card p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0 font-mono text-xs font-bold">▶</div>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-amber-300">Creator Channel</div>
+            <div class="text-sm font-bold text-white mt-0.5">Quick What If - Panda</div>
+            <p class="text-xs text-slate-400 mt-1">9:16 animated physics &amp; curiosity Shorts blending storytelling with visual engineering.</p>
+          </div>
+        </div>
+        <div class="aura-card p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-violet-400/15 border border-violet-400/30 flex items-center justify-center text-violet-300 shrink-0 font-mono text-xs font-bold">★</div>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-violet-300">Internship &amp; Certs</div>
+            <div class="text-sm font-bold text-white mt-0.5">IBM SkillsBuild • freeCodeCamp</div>
+            <p class="text-xs text-slate-400 mt-1">6-week Big Data &amp; Business Mgmt (AICTE/BharatCares), Responsive Web Design, CodeGalatta C/C++/Java.</p>
+          </div>
+        </div>
+        <div class="aura-card p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 font-mono text-xs font-bold">◎</div>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">Active Mission</div>
+            <div class="text-sm font-bold text-white mt-0.5">GATE CSE 2028/2029 (PW Nirmaan)</div>
+            <p class="text-xs text-slate-400 mt-1">Targeting Intelligence Bureau (IB) Cybersecurity while maintaining 8.5 CGPA in B.E. CSBS.</p>
           </div>
         </div>
       </div>
@@ -954,6 +1082,79 @@
       <div class="px-4 py-2.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-[11px] font-mono text-slate-500">
         <span>↑↓ Navigate • ↵ Execute</span>
         <span>PHANTOM-JAMME // COMMANDS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PRINTABLE ENGINEERING RESUME / CV MODAL
+       ============================================================ -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Resume Preview">
+    <div class="w-full max-w-3xl rounded-2xl border border-white/15 bg-white text-slate-900 shadow-[0_30px_100px_-15px_rgba(0,0,0,0.95)] overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="no-print flex items-center justify-between px-5 py-3 border-b border-slate-200 bg-slate-50">
+        <span class="font-mono text-xs font-semibold text-slate-700">ATS-READY RESUME // LIVE SYNCED</span>
+        <div class="flex items-center gap-2">
+          <button id="print-resume-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+            Print / Save PDF
+          </button>
+          <button id="close-resume-modal" type="button" class="p-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700" aria-label="Close resume">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="resume-sheet" class="p-7 sm:p-9 overflow-y-auto space-y-5 text-slate-800 text-sm leading-relaxed">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">JANIISH R</h2>
+            <p class="text-xs font-mono text-slate-600 mt-0.5">Full-Stack SaaS • Security &amp; Systems (Go/Rust) • 3D/WebAR Developer</p>
+          </div>
+          <div class="text-xs font-mono text-slate-600 sm:text-right space-y-0.5">
+            <div>Chennai, India • jammerag@gmail.com</div>
+            <div>github.com/Janiish • phantom-jamme-portfolio.vercel.app</div>
+            <div>linkedin.com/in/janiish-r-a36373372</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h3>
+          <div class="flex justify-between gap-2 font-semibold text-slate-900">
+            <span>B.E. Computer Science &amp; Business Systems — Dhaanish Ahmed College of Engineering (Anna University)</span>
+            <span class="font-mono text-xs shrink-0">2025 – 2029</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-0.5">CGPA: 8.5 / 10 (Sem 1: 9.00 GPA, Class Rank 3) • Student Organizer, Creative &amp; Hobby Club • GATE CSE 2028/2029 Aspirant (PW Nirmaan)</p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Experience &amp; Certifications</h3>
+          <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+            <li><span class="font-semibold text-slate-900">IBM SkillsBuild, AICTE &amp; BharatCares (Jul–Aug 2026):</span> 6-Week Big Data &amp; Business Management Internship.</li>
+            <li><span class="font-semibold text-slate-900">Hackathons:</span> Smart India Hackathon 2026 (LunarSync-AI &amp; MineWatch), Cognizant Open Agentic Web Challenge (AegisSec), Adobe University Hackathon 2026, Dhaanish 24-Hr Hackathon.</li>
+            <li><span class="font-semibold text-slate-900">Certifications:</span> freeCodeCamp Responsive Web Design; CodeGalatta (C, C++, Java).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">
+            <div><span class="font-semibold text-slate-900">Systems &amp; Security:</span> Go, Rust, Python (FastAPI), C/C++, Kali Linux, SQLite WAL, AWS S3 Auto-Remediation, picoCTF</div>
+            <div><span class="font-semibold text-slate-900">Full-Stack &amp; Cloud:</span> Next.js, React (Vite), TypeScript, Tailwind, Node/Express, Spring Boot, Prisma, Neon PostgreSQL, MongoDB</div>
+            <div><span class="font-semibold text-slate-900">3D, WebAR &amp; AI:</span> Unity 6 (C#), Three.js, 8th Wall WebAR, Blender, MCP Workflows, GLiNER NER, AI-SPM</div>
+            <div><span class="font-semibold text-slate-900">Hardware &amp; Mobile:</span> ESP32-S3, Arduino, Kotlin (Android), Docker, Git/GitHub</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Selected Engineering Builds (<span id="resume-repo-count">28</span> Public GitHub Repos)</h3>
+          <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+            <li><span class="font-semibold text-slate-900">BeaconDNS (Go, React, TS, SQLite WAL, Python):</span> Local DNS proxy &amp; covert-channel exfiltration detector with raw packet simulator.</li>
+            <li><span class="font-semibold text-slate-900">RentFlow / PropRent Manager (Next.js, Prisma, Neon, OpenWA):</span> Property &amp; rent management SaaS with dynamic UPI QR codes, PDF receipts &amp; WhatsApp reminders.</li>
+            <li><span class="font-semibold text-slate-900">shadow-intel (Python, GLiNER NER):</span> Hybrid Cyber Threat Intelligence extraction engine fusing regexes with zero-shot NER.</li>
+            <li><span class="font-semibold text-slate-900">AI-Shield (FastAPI, Python 3.12):</span> Real-Time LLM &amp; AI Agent Security Gateway (AI-SPM).</li>
+            <li><span class="font-semibold text-slate-900">LunarSync-AI (SIH26166) &amp; MineWatch AI:</span> Chandrayaan-2 multi-modal image registration &amp; underground coal mine subsidence early warning.</li>
+            <li><span class="font-semibold text-slate-900">AegisSec &amp; NeerVazhi (AWS):</span> Open Agentic Cyber-Hygiene Hub (FIDO2/Zero-Trust) &amp; Tamil Nadu crowdsourced flood tracker.</li>
+            <li><span class="font-semibold text-slate-900">ChronoCourier (Unity 6/C#) &amp; Campus AR Navigator (8th Wall/Three.js):</span> 10-level 3D game &amp; indoor browser WebAR wayfinding.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -1525,7 +1726,115 @@
       }
     }
 
+    /* Verified 365-day contribution heatmap fallback (Dec 21, 2025 → Dec 20, 2026) */
+    const CONTRIB_SNAPSHOT = {
+      total: 409,
+      firstDate: '2025-12-21',
+      counts: [0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,11,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,10,49,0,14,35,5,15,26,21,46,0,24,12,0,0,0,0,0,2,3,0,0,0,2,0,0,1,6,0,0,0,4,0,0,0,0,2,0,8,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,6,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,9,3,4,2,0,0,2,3,0,4,2,10,4,0,4,2,0,0,2,4,5]
+    };
+
+    /* Optional drop-in Formspree / Web3Forms endpoint (leave empty for mailto draft delivery) */
+    const FORM_ENDPOINT = '';
+
+    function expandContribSnapshot() {
+      const start = new Date(`${CONTRIB_SNAPSHOT.firstDate}T00:00:00Z`);
+      const days = CONTRIB_SNAPSHOT.counts.map((c, idx) => {
+        const dt = new Date(start.getTime() + idx * 86400000);
+        const level = c === 0 ? 0 : c <= 2 ? 1 : c <= 6 ? 2 : c <= 15 ? 3 : 4;
+        return { date: dt.toISOString().slice(0, 10), count: c, level };
+      });
+      return { total: CONTRIB_SNAPSHOT.total, contributions: days };
+    }
+
+    async function loadContributions(username, forceRefresh = false) {
+      const clean = (username || DEFAULT_GITHUB_USER).trim();
+      const cacheKey = `phantom_jamme_contrib_v1_${clean.toLowerCase()}`;
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.data?.contributions)) {
+            renderContribHeatmap(cached.data);
+            return;
+          }
+        } catch (_) {}
+      }
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(clean)}?y=last`);
+        if (!res.ok) throw new Error('Contribution API unavailable');
+        const json = await res.json();
+        const data = { total: json?.total?.lastYear ?? 0, contributions: json?.contributions || [] };
+        try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+        renderContribHeatmap(data);
+      } catch (_) {
+        if (clean.toLowerCase() === DEFAULT_GITHUB_USER.toLowerCase()) {
+          renderContribHeatmap(expandContribSnapshot());
+        } else {
+          document.getElementById('contrib-heatmap').innerHTML = '<span class="text-xs font-mono text-slate-500">Contribution graph unavailable for this account.</span>';
+        }
+      }
+    }
+
+    function renderContribHeatmap(data) {
+      const days = data?.contributions || [];
+      const total = data?.total ?? days.reduce((sum, d) => sum + (d.count || 0), 0);
+      let activeDays = 0;
+      let curStreak = 0;
+      let maxStreak = 0;
+      let peakDay = { date: '', count: 0 };
+
+      days.forEach(d => {
+        if (d.count > 0) {
+          activeDays++;
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+          if (d.count > peakDay.count) peakDay = d;
+        } else {
+          curStreak = 0;
+        }
+      });
+
+      document.getElementById('contrib-total-pill').textContent = `${total} contributions`;
+      document.getElementById('contrib-stats-line').textContent = `${activeDays} active days • Longest streak: ${maxStreak}d${peakDay.count ? ` • Peak: ${peakDay.count} on ${formatDate(peakDay.date + 'T00:00:00Z', { month: 'short', day: 'numeric' })}` : ''}`;
+
+      const colors = [
+        'rgba(255,255,255,0.06)',
+        'rgba(0,240,255,0.28)',
+        'rgba(0,240,255,0.52)',
+        'rgba(0,240,255,0.78)',
+        '#00F0FF'
+      ];
+
+      // Group into weeks (Sunday = 0)
+      const weeks = [];
+      let week = [];
+      if (days.length) {
+        const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+        for (let i = 0; i < firstDow; i++) week.push(null);
+      }
+      days.forEach(d => {
+        week.push(d);
+        if (week.length === 7) {
+          weeks.push(week);
+          week = [];
+        }
+      });
+      if (week.length) weeks.push(week);
+
+      const container = document.getElementById('contrib-heatmap');
+      container.innerHTML = weeks.map(w => `
+        <div class="flex flex-col gap-[3px]">
+          ${w.map(cell => {
+            if (!cell) return '<span class="contrib-cell opacity-0"></span>';
+            const lvl = Math.min(4, Math.max(0, cell.level || (cell.count === 0 ? 0 : cell.count <= 2 ? 1 : cell.count <= 6 ? 2 : cell.count <= 15 ? 3 : 4)));
+            const title = `${cell.count} contribution${cell.count === 1 ? '' : 's'} on ${formatDate(cell.date + 'T00:00:00Z')}`;
+            return `<span class="contrib-cell" style="background:${colors[lvl]};${lvl === 4 ? 'box-shadow:0 0 8px rgba(0,240,255,0.55);' : ''}" title="${escapeHtml(title)}"></span>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
     async function syncGitHub(username = state.username, forceRefresh = false) {
+      loadContributions(username, forceRefresh);
       const cleanUser = (username || DEFAULT_GITHUB_USER).trim().replace(/^@/, '');
       if (!cleanUser) return;
       state.username = cleanUser;
@@ -2010,26 +2319,68 @@
     /* ------------------------------------------------------------
        8. FLAGSHIP BUILDS & ALL GITHUB REPOS EXPLORER
        ------------------------------------------------------------ */
+    const ARCH_DIAGRAMS = {
+      beacondns:       ['UDP/TCP :53', 'Go Proxy', 'SQLite WAL', 'React UI'],
+      aegissec:        ['Agentic Web', 'Zero-Trust', 'FIDO2 Keys', 'Audit Hub'],
+      rentflow:        ['Next.js App', 'Prisma/Neon', 'UPI QR + PDF', 'OpenWA Bot'],
+      'shadow-intel':  ['Threat Feeds', 'Regex Engine', 'GLiNER NER', 'IOC JSON'],
+      'ai-shield':     ['Client App', 'FastAPI Guard', 'AI-SPM Rules', 'LLM Agent'],
+      'lunarsync-ai':  ['OHRC / TMC-2', 'Sun-Angle', 'Scale Match', 'Lunar Map'],
+      neervazhi:       ['User Reports', 'AWS Pipeline', 'AI Scorer', 'Flood Map'],
+      'minewatch-ai':  ['Mine Sensors', 'Risk Model', 'Anomaly Det.', 'Early Alert'],
+      chronocourier:   ['Blender 3D', 'MCP Scene', 'Unity 6 (C#)', '10 Levels'],
+      'campus-ar':     ['Mobile Cam', '8th Wall SLAM', 'Three.js', 'Waypoints']
+    };
+
     function getProjectDiagramSVG(id, accent) {
       const colorMap = { cyan: '#00F0FF', amber: '#FF8A00', violet: '#A78BFA', emerald: '#34D399' };
       const c = colorMap[accent] || '#00F0FF';
+      const nodes = ARCH_DIAGRAMS[id];
+
+      if (!nodes) {
+        return `
+          <svg viewBox="0 0 320 96" class="w-full h-24 rounded-xl bg-black/40 border border-white/10 mb-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="96" fill="rgba(0,240,255,0.04)" />
+            <path d="M40 48 H280" stroke="${c}" stroke-opacity="0.4" stroke-dasharray="4 4" stroke-width="1.5"/>
+            <circle cx="160" cy="48" r="10" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.5" />
+          </svg>
+        `;
+      }
+
+      const xs = [10, 88, 166, 244];
+      const w = 66;
+      const boxes = nodes.map((label, i) => {
+        const isCore = i === 1 || i === 2;
+        const x = xs[i];
+        return `
+          <rect x="${x}" y="31" width="${w}" height="34" rx="7" fill="${isCore ? '#0E1322' : '#090C14'}" stroke="${isCore ? c : 'rgba(255,255,255,0.2)'}" stroke-opacity="${isCore ? '0.8' : '1'}" stroke-width="${isCore ? '1.3' : '1'}" />
+          <text x="${x + w / 2}" y="51" text-anchor="middle" fill="${isCore ? '#F8FAFC' : '#CBD5E1'}" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="${isCore ? '600' : '500'}">${escapeHtml(label)}</text>
+        `;
+      }).join('');
+
+      const arrows = [0, 1, 2].map(i => {
+        const x1 = xs[i] + w + 1;
+        const x2 = xs[i + 1] - 1;
+        return `
+          <line x1="${x1}" y1="48" x2="${x2 - 3}" y2="48" stroke="${c}" stroke-opacity="0.7" stroke-width="1.2" />
+          <polygon points="${x2},48 ${x2 - 4},45 ${x2 - 4},51" fill="${c}" fill-opacity="0.85" />
+        `;
+      }).join('');
+
       return `
-        <svg viewBox="0 0 320 100" class="w-full h-24 rounded-xl bg-black/40 border border-white/10 mb-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 96" class="w-full h-24 rounded-xl bg-black/45 border border-white/10 mb-4" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(nodes.join(' to '))} architecture diagram">
           <defs>
-            <radialGradient id="g-${escapeHtml(id)}" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stop-color="${c}" stop-opacity="0.28" />
+            <radialGradient id="g-${escapeHtml(id)}" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="${c}" stop-opacity="0.22" />
               <stop offset="100%" stop-color="${c}" stop-opacity="0" />
             </radialGradient>
           </defs>
-          <rect width="320" height="100" fill="url(#g-${escapeHtml(id)})" />
-          <path d="M24 50 H108 M212 50 H296" stroke="${c}" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.5"/>
-          <rect x="20" y="33" width="64" height="34" rx="8" fill="#0B0E18" stroke="rgba(255,255,255,0.16)" />
-          <rect x="112" y="25" width="96" height="50" rx="10" fill="#0E1322" stroke="${c}" stroke-opacity="0.7" stroke-width="1.5" />
-          <rect x="236" y="33" width="64" height="34" rx="8" fill="#0B0E18" stroke="rgba(255,255,255,0.16)" />
-          <circle cx="160" cy="50" r="9" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5" />
-          <circle cx="160" cy="50" r="3" fill="${c}" />
-          <circle cx="52" cy="50" r="4" fill="rgba(255,255,255,0.35)" />
-          <circle cx="268" cy="50" r="4" fill="rgba(255,255,255,0.35)" />
+          <rect width="320" height="96" fill="url(#g-${escapeHtml(id)})" />
+          <text x="12" y="17" fill="${c}" fill-opacity="0.8" font-family="JetBrains Mono, monospace" font-size="6.8" letter-spacing="0.8">SYSTEM FLOW // ${escapeHtml(id.toUpperCase())}</text>
+          <circle cx="305" cy="14" r="2.2" fill="${c}" />
+          ${arrows}
+          ${boxes}
+          <text x="160" y="83" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="6.4">LIVE ARCHITECTURE PIPELINE</text>
         </svg>
       `;
     }
@@ -2288,11 +2639,23 @@
       document.getElementById('project-modal').classList.add('hidden');
     }
 
+    function openResumeModal() {
+      const countEl = document.getElementById('resume-repo-count');
+      if (countEl) countEl.textContent = state.repos.length;
+      document.getElementById('resume-modal').classList.remove('hidden');
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').classList.add('hidden');
+    }
+
     function renderAllGitHubViews() {
       renderHeroAndTelemetry();
       renderTimelineSection();
       renderRepoLanguageChips();
       renderProjectsGrid();
+      const rc = document.getElementById('resume-repo-count');
+      if (rc) rc.textContent = state.repos.length;
     }
 
     /* ------------------------------------------------------------
@@ -2490,6 +2853,7 @@
        ------------------------------------------------------------ */
     const CMDK_ITEMS = [
       { label: 'Sync GitHub Live Now', hint: 'API', action: () => { scrollToSection('#timeline'); syncGitHub(state.username, true); } },
+      { label: 'Open Printable Resume / CV', hint: 'PDF', action: () => openResumeModal() },
       { label: 'Navigate: GitHub Timeline', hint: '#timeline', action: () => scrollToSection('#timeline') },
       { label: 'Explore: All GitHub Repos', hint: 'Repos', action: () => { switchProjectMode('all'); scrollToSection('#projects'); } },
       { label: 'Navigate: Flagship Builds', hint: '#projects', action: () => { switchProjectMode('flagships'); scrollToSection('#projects'); } },
@@ -2781,10 +3145,20 @@
         }
       });
 
-      // Modal Close
+      // Modal Close + Resume Controls
       document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
       document.getElementById('project-modal').addEventListener('click', (e) => {
         if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.getElementById('hero-resume-btn').addEventListener('click', openResumeModal);
+      document.getElementById('footer-resume-btn').addEventListener('click', openResumeModal);
+      document.getElementById('close-resume-modal').addEventListener('click', closeResumeModal);
+      document.getElementById('print-resume-btn').addEventListener('click', () => window.print());
+      document.getElementById('resume-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'resume-modal') closeResumeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeResumeModal();
       });
 
       // Mobile Menu
@@ -2795,16 +3169,51 @@
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
 
-      // Copy Email & Contact Form
+      // Copy Email & Real Working Contact Form (optional FORM_ENDPOINT or pre-filled mailto draft)
+      let lastDraftText = '';
       document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
-      document.getElementById('contact-form').addEventListener('submit', (e) => {
+      document.getElementById('copy-draft-btn').addEventListener('click', () => {
+        if (!lastDraftText) return;
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(lastDraftText).then(() => showToast('Formatted message copied!')).catch(() => fallbackCopy(lastDraftText));
+        } else {
+          fallbackCopy(lastDraftText);
+        }
+      });
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const status = document.getElementById('contact-status');
+        const statusText = document.getElementById('contact-status-text');
         const name = document.getElementById('contact-name').value.trim();
-        status.textContent = `✓ Transmission received, ${name}. Janiish will reply shortly!`;
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        const subject = `Portfolio Inquiry from ${name}`;
+        lastDraftText = `To: jammerag@gmail.com\nSubject: ${subject}\n\nFrom: ${name} (${email})\n\n${message}`;
+
+        if (FORM_ENDPOINT) {
+          try {
+            const res = await fetch(FORM_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ name, email, message })
+            });
+            if (!res.ok) throw new Error('Form endpoint returned an error');
+            statusText.textContent = `✓ Sent directly to Janiish! Thanks, ${name}.`;
+            status.classList.remove('hidden');
+            showToast('Message sent!');
+            e.target.reset();
+            return;
+          } catch (_) {
+            // Fall through to mailto draft below
+          }
+        }
+
+        const mailtoUrl = `mailto:jammerag@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+        window.location.href = mailtoUrl;
+        statusText.textContent = `✓ Opened your email client with a pre-filled draft for jammerag@gmail.com — or copy it below:`;
         status.classList.remove('hidden');
-        showToast('Message transmitted successfully!');
-        e.target.reset();
+        showToast('Email draft ready!');
       });
 
       // Scroll Reveal
